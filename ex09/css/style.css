@@ -1,0 +1,161 @@
+:root {
+    --xanh: #1565C0;
+    --xanh-dam: #0d3f7a;
+    --xanh-nhat: #e3ebf5;
+    --nen-chip: #e8f1fb;
+    --xam-chu: #505862;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 48px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef3f9;
+}
+
+.the-cv {
+    width: 860px;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 14px 36px rgba(21, 101, 192, 0.18);
+}
+
+.cot-trai {
+    padding: 30px 26px 34px;
+    background: linear-gradient(180deg, var(--xanh), var(--xanh-dam));
+    color: #FFFFFF;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    margin: 6px auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: var(--xanh);
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ho-ten {
+    margin: 0 0 4px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.chuc-danh {
+    margin: 0 0 26px;
+    font-size: 12.5px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.lien-he {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lien-he li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.lien-he svg {
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.lien-he a {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+}
+
+.lien-he a:hover {
+    text-decoration: underline;
+}
+
+.cot-phai {
+    padding: 30px 34px 32px;
+    color: var(--xam-chu);
+}
+
+.cot-phai h3 {
+    margin: 22px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--xanh-nhat);
+    font-size: 16px;
+    color: var(--xanh);
+}
+
+.cot-phai h3:first-child {
+    margin-top: 0;
+}
+
+.cot-phai p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+.ds-ky-nang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ds-ky-nang li {
+    padding: 4px 13px;
+    border-radius: 999px;
+    background: var(--nen-chip);
+    color: var(--xanh);
+    font-size: 12px;
+}
+
+.ds-lien-ket {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ds-lien-ket a {
+    color: var(--xanh);
+    text-decoration: none;
+}
+
+.ds-lien-ket a:hover {
+    text-decoration: underline;
+}
+
+.ds-lien-ket span {
+    color: #9AA4B0;
+}
+
+@media (max-width: 760px) {
+    .the-cv {
+        grid-template-columns: 1fr;
+    }
+}
