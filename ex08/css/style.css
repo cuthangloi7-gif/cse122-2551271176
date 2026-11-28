@@ -1,0 +1,158 @@
+:root {
+    --xanh-tieu-de: #1668C1;
+    --xanh-dam: #143A5C;
+    --do-nhan: #C8102E;
+    --xam-chu: #5C5C5C;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 28px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #EFEFEF;
+    color: var(--xam-chu);
+}
+
+.trang {
+    width: 860px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid #DCDCDC;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.dau-trang {
+    padding: 14px 18px;
+    background: #F4F7FA;
+    border-bottom: 1px solid #D5E0EA;
+}
+
+.dau-trang h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--xanh-dam);
+}
+
+.bo-cuc {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+}
+
+.menu-doc {
+    padding: 14px 16px;
+    border-right: 1px solid #E6E6E6;
+}
+
+.nhan-menu {
+    margin: 0 0 8px;
+    font-size: 11px;
+    color: var(--do-nhan);
+}
+
+.menu-doc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu-doc li {
+    margin-bottom: 7px;
+}
+
+.menu-doc a {
+    font-size: 13px;
+    color: var(--xanh-tieu-de);
+    text-decoration: none;
+}
+
+.menu-doc a:hover {
+    text-decoration: underline;
+}
+
+.noi-dung {
+    padding: 14px 18px 18px;
+}
+
+.chuyen-muc {
+    margin-bottom: 18px;
+}
+
+.chuyen-muc:last-child {
+    margin-bottom: 0;
+}
+
+.tieu-de-muc {
+    margin: 0 0 8px;
+    padding: 5px 9px;
+    background: var(--xanh-tieu-de);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bai-viet {
+    padding: 8px 0 10px;
+    border-bottom: 1px solid #EBEBEB;
+}
+
+.bai-viet::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.anh-bai {
+    float: right;
+    width: 140px;
+    height: auto;
+    margin: 2px 0 8px 14px;
+    border: 1px solid #E2E2E2;
+}
+
+.tieu-de-bai {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: var(--xanh-tieu-de);
+}
+
+.bai-viet p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: justify;
+}
+
+.ve-dau {
+    margin: 6px 0 0;
+    text-align: right;
+}
+
+.ve-dau a {
+    font-size: 12px;
+    color: var(--xanh-tieu-de);
+    text-decoration: none;
+}
+
+.ve-dau a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+    .bo-cuc {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-doc {
+        border-right: 0;
+        border-bottom: 1px solid #E6E6E6;
+    }
+}
