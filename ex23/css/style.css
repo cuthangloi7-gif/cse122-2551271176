@@ -1,0 +1,115 @@
+/* Bài 23 — Thư viện ảnh 3 cột, phóng to khi rê chuột, lớp phủ gradient */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 20px 56px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #1f2937;
+  background: #eef2f7;
+}
+
+.khung-trang {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* ==== Đầu trang ==== */
+.dau-trang {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.dau-trang-tieu-de {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #0f172a;
+}
+
+.dau-trang-phu-de {
+  margin: 8px 0 0;
+  font-size: .92rem;
+  color: #64748b;
+}
+
+/* ==== Lưới 3 cột ==== */
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* ==== Mỗi ô ảnh ==== */
+.o-anh {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .18);
+  cursor: pointer;
+}
+
+.o-anh img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+
+/* Phóng to mượt khi rê chuột */
+.o-anh:hover img,
+.o-anh:focus-within img {
+  transform: scale(1.12);
+}
+
+/* ==== Lớp phủ tên địa danh ==== */
+.lop-phu {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 30px 14px 12px;
+  font-size: .95rem;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  background: linear-gradient(to top, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .35) 55%, rgba(0, 0, 0, 0) 100%);
+  transition: padding-bottom .45s ease;
+}
+
+.o-anh:hover .lop-phu {
+  padding-bottom: 16px;
+}
+
+/* ==== Ghi nguồn ảnh ==== */
+.nguon-anh {
+  margin: 26px 4px 0;
+  font-size: .78rem;
+  color: #7b8794;
+}
+
+/* ==== Màn hình hẹp ==== */
+@media (max-width: 900px) {
+  .luoi-anh {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 24px 14px 40px;
+  }
+
+  .luoi-anh {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dau-trang-tieu-de {
+    font-size: 1.35rem;
+  }
+}
