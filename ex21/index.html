@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 21 — Cổng thông tin 4 vùng với CSS Grid Areas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="cay-luoi">
+
+    <header class="banner">
+      <img class="banner-logo" src="images/LogoTT.gif" alt="Logo Trung tâm Tin học">
+      <h1 class="banner-tieu-de">Hệ thống bài tập Lập trình Web</h1>
+    </header>
+
+    <nav class="menu" aria-label="Danh mục bài tập">
+      <h2 class="menu-nhan">Danh mục bài tập</h2>
+      <ul class="menu-danh-sach">
+        <li><a class="menu-mon dang-hoc" href="#bai-html">Ngôn ngữ HTML</a></li>
+        <li><a class="menu-mon" href="#bai-js">Ngôn ngữ JavaScript</a></li>
+        <li><a class="menu-mon" href="#bai-doi-tuong">Các đối tượng trong JavaScript</a></li>
+        <li><a class="menu-mon" href="#bai-css">CSS và bố cục hiện đại</a></li>
+      </ul>
+    </nav>
+
+    <main class="main">
+      <section class="main-kho" id="bai-html">
+        <h2 class="main-tieu-de">Bài tập HTML cơ bản</h2>
+        <ul class="main-chu-de">
+          <li>Đảo chuỗi</li>
+          <li>Phân tích chuỗi</li>
+          <li>Tìm và thay thế</li>
+        </ul>
+        <div class="main-khung">
+          <p class="main-dong">Trung Tâm Tin học — ĐH KHTN</p>
+          <p class="main-dong">Chào mừng các bạn đến với ngôn ngữ HTML</p>
+        </div>
+      </section>
+
+      <section class="main-kho" id="bai-js">
+        <h2 class="main-tieu-de">Bài tập JavaScript</h2>
+        <ul class="main-chu-de">
+          <li>Khai báo và sử dụng biến</li>
+          <li>Hàm và sự kiện</li>
+          <li>Vòng lặp</li>
+        </ul>
+        <div class="main-khung">
+          <p class="main-dong">Trung Tâm Tin học — ĐH KHTN</p>
+          <p class="main-dong">Chào mừng các bạn đến với ngôn ngữ JavaScript</p>
+        </div>
+      </section>
+
+      <section class="main-kho" id="bai-doi-tuong">
+        <h2 class="main-tieu-de">Các đối tượng trong JavaScript</h2>
+        <ul class="main-chu-de">
+          <li>Đối tượng String</li>
+          <li>Đối tượng Math</li>
+          <li>Đối tượng Date</li>
+        </ul>
+        <div class="main-khung">
+          <p class="main-dong">Trung Tâm Tin học — ĐH KHTN</p>
+          <p class="main-dong">Chào mừng các bạn tìm hiểu các đối tượng builtin</p>
+        </div>
+      </section>
+
+      <section class="main-kho" id="bai-css">
+        <h2 class="main-tieu-de">CSS và bố cục hiện đại</h2>
+        <ul class="main-chu-de">
+          <li>Flexbox</li>
+          <li>Grid Areas</li>
+          <li>Responsive với @media</li>
+        </ul>
+        <div class="main-khung">
+          <p class="main-dong">Trung Tâm Tin học — ĐH KHTN</p>
+          <p class="main-dong">Bố cục 4 vùng được xây dựng bằng grid-template-areas</p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="qc" aria-label="Quảng cáo">
+      <figure class="qc-o">
+        <img src="images/Qcao01.gif" alt="Quảng cáo 1 — Khóa lập trình Web">
+      </figure>
+      <figure class="qc-o">
+        <img src="images/Qcao02.gif" alt="Quảng cáo 2 — Thư viện tài liệu">
+      </figure>
+    </aside>
+
+  </div>
+</body>
+
+</html>

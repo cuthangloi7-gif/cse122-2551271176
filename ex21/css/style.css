@@ -1,0 +1,249 @@
+/* Bài 21 — Cổng thông tin 4 vùng dựng bằng CSS Grid Areas
+   thay thế hoàn toàn thẻ <frameset> lỗi thời */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #24272b;
+  background: #eceff1;
+}
+
+/* ==== Bản đồ vùng: banner / menu / main / qc ==== */
+.cay-luoi {
+  display: grid;
+  grid-template-areas:
+    "banner banner banner"
+    "menu   main   qc";
+  grid-template-columns: 200px minmax(0, 1fr) 220px;
+  grid-template-rows: auto minmax(420px, auto);
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(38, 50, 56, .18);
+  overflow: hidden;
+}
+
+/* ==== 1. Vùng Banner ==== */
+.banner {
+  grid-area: banner;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 96px;
+  padding: 14px 26px;
+  background-color: #c62828;
+  background-image: url("../images/Nen_banner.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.banner-logo {
+  width: 62px;
+  height: 62px;
+  border: 2px solid rgba(255, 255, 255, .85);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .3);
+}
+
+.banner-tieu-de {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+}
+
+/* ==== 2. Vùng Menu dọc bên trái ==== */
+.menu {
+  grid-area: menu;
+  padding: 18px 14px 24px;
+  background: linear-gradient(180deg, #c62828 0%, #8e0000 100%);
+  color: #fff;
+}
+
+.menu-nhan {
+  margin: 0 0 14px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255, 224, 178, .95);
+}
+
+.menu-danh-sach {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-danh-sach li+li {
+  margin-top: 6px;
+}
+
+.menu-mon {
+  display: block;
+  padding: 10px 12px;
+  font-size: .92rem;
+  line-height: 1.35;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color .25s ease, transform .25s ease;
+}
+
+.menu-mon:hover,
+.menu-mon:focus-visible {
+  background: rgba(255, 255, 255, .18);
+  transform: translateX(3px);
+}
+
+.menu-mon.dang-hoc {
+  background: rgba(255, 255, 255, .92);
+  font-weight: 700;
+  color: #8e0000;
+}
+
+/* ==== 3. Vùng Main giữa ==== */
+.main {
+  grid-area: main;
+  min-width: 0;
+  padding: 22px 26px 30px;
+}
+
+.main-kho {
+  scroll-margin-top: 20px;
+}
+
+.main-kho+.main-kho {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px dashed #cfd8dc;
+}
+
+.main-tieu-de {
+  margin: 0 0 14px;
+  font-size: 1.45rem;
+  color: #c62828;
+}
+
+.main-chu-de {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  margin: 0 0 18px;
+  padding: 12px 18px;
+  list-style: none;
+  background: #ffe9a8;
+  border-radius: 8px;
+}
+
+.main-chu-de li {
+  position: relative;
+  padding-left: 16px;
+  font-size: .95rem;
+  font-weight: 600;
+  color: #6d4c41;
+}
+
+.main-chu-de li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #c62828;
+}
+
+.main-khung {
+  padding: 26px 20px;
+  text-align: center;
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.main-dong {
+  margin: 0;
+  font-size: 1rem;
+  color: #37474f;
+}
+
+.main-dong+.main-dong {
+  margin-top: 8px;
+}
+
+/* ==== 4. Vùng Quảng cáo bên phải ==== */
+.qc {
+  grid-area: qc;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 16px;
+  background: #f5f7f8;
+  border-left: 1px solid #e3e7e9;
+}
+
+.qc-o {
+  margin: 0;
+}
+
+.qc-o img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .16);
+}
+
+/* ==== Di động: gộp về 1 cột ==== */
+@media (max-width: 700px) {
+  body {
+    padding: 12px;
+  }
+
+  .cay-luoi {
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "qc";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 0;
+  }
+
+  .banner {
+    min-height: 0;
+    padding: 14px 16px;
+  }
+
+  .banner-tieu-de {
+    font-size: 1.2rem;
+  }
+
+  .menu {
+    padding: 14px 12px 18px;
+  }
+
+  .main {
+    padding: 18px 16px 24px;
+  }
+
+  .qc {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-left: 0;
+    border-top: 1px solid #e3e7e9;
+  }
+
+  .qc-o {
+    flex: 1 1 160px;
+  }
+}
