@@ -1,0 +1,187 @@
+/* Bài 24 — Bảng giá 3 gói, gói giữa làm nổi bật bằng viền + nâng thẻ + đổ bóng */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 44px 20px 64px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: #1e293b;
+  background: #eef0fb;
+}
+
+.khung-trang {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* ==== Đầu trang ==== */
+.dau-trang {
+  margin-bottom: 34px;
+  text-align: center;
+}
+
+.dau-trang-tieu-de {
+  margin: 0;
+  font-size: 1.7rem;
+  color: #0f172a;
+}
+
+.dau-trang-phu-de {
+  margin: 8px 0 0;
+  font-size: .92rem;
+  color: #64748b;
+}
+
+/* ==== Lưới 3 cột ==== */
+.bang-gia {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+/* ==== Thẻ gói ==== */
+.goi {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px 28px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, .07);
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.goi:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, .12);
+}
+
+/* Gói nổi bật ở giữa */
+.goi.hot {
+  border: 2px solid #4f46e5;
+  box-shadow: 0 14px 32px rgba(79, 70, 229, .22);
+  transform: translateY(-10px);
+}
+
+.goi.hot:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 18px 38px rgba(79, 70, 229, .28);
+}
+
+/* ==== Nhãn gói ==== */
+.goi-nhan {
+  align-self: center;
+  margin-bottom: 14px;
+  padding: 5px 14px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #4f46e5;
+  background: #ece9fd;
+  border-radius: 999px;
+}
+
+.goi-ten {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ==== Giá ==== */
+.goi-gia {
+  margin: 0 0 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.goi-so {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #0f172a;
+}
+
+.goi.hot .goi-so {
+  color: #4f46e5;
+}
+
+.goi-don-vi {
+  margin-left: 6px;
+  font-size: .85rem;
+  color: #64748b;
+}
+
+/* ==== Danh sách quyền lợi ==== */
+.goi-danh-sach {
+  flex: 1;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.goi-danh-sach li {
+  padding: 7px 0;
+  font-size: .93rem;
+  color: #334155;
+}
+
+/* ==== Nút ==== */
+.goi-nut {
+  width: 100%;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: .95rem;
+  font-weight: 700;
+  color: #1e293b;
+  cursor: pointer;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.goi-nut:hover {
+  background: #e2e8f0;
+}
+
+.goi.hot .goi-nut {
+  color: #fff;
+  background: #4f46e5;
+  border-color: #4f46e5;
+}
+
+.goi.hot .goi-nut:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+/* ==== Màn hình hẹp ==== */
+@media (max-width: 860px) {
+  .bang-gia {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .goi,
+  .goi.hot {
+    transform: none;
+  }
+
+  .goi:hover,
+  .goi.hot:hover {
+    transform: translateY(-4px);
+  }
+
+  .goi.hot {
+    box-shadow: 0 12px 28px rgba(79, 70, 229, .2);
+  }
+}
