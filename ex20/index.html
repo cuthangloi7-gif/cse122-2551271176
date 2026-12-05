@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Phòng thí nghiệm hiệu ứng ảnh với CSS3 Filter, Transform và SVG Filter.">
+  <title>Special For You — Phòng thí nghiệm hiệu ứng ảnh CSS3 &amp; SVG</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="trang">
+    <article class="phong-lab">
+      <div class="khung-anh">
+        <img id="anh-demo" class="anh-hieu-ung hieu-ung-gray" src="images/hoahong.gif" alt="Hoa hồng">
+        <p class="chu-nghe-thuat">Special For You</p>
+        <p class="ghi-chu-anh">Ảnh: Laitche — Wikimedia Commons, CC BY-SA 4.0</p>
+      </div>
+
+      <div class="thanh-nut" role="group" aria-label="Chọn hiệu ứng cho ảnh">
+        <button type="button" class="nut dang-chon" data-effect="gray">Gray</button>
+        <button type="button" class="nut" data-effect="xray">Xray</button>
+        <button type="button" class="nut" data-effect="invert">Invert</button>
+        <button type="button" class="nut" data-effect="flip-h">FlipH</button>
+        <button type="button" class="nut" data-effect="flip-v">FlipV</button>
+        <button type="button" class="nut" data-effect="glow">Glow</button>
+        <button type="button" class="nut" data-effect="shadow">Shadow</button>
+        <button type="button" class="nut" data-effect="bold-shadow">Bold Shadow</button>
+        <button type="button" class="nut" data-effect="drop-shadow">DropShadow</button>
+        <button type="button" class="nut" data-effect="blur">Blur</button>
+        <button type="button" class="nut" data-effect="wave">Wave</button>
+        <button type="button" class="nut" data-effect="mask">Mask</button>
+        <button type="button" class="nut" data-effect="alpha">Alpha</button>
+      </div>
+    </article>
+  </main>
+
+  <svg class="bo-loc-svg" aria-hidden="true" focusable="false">
+    <filter id="song" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="2" seed="7" result="noise"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </svg>
+
+  <script>
+    const anhDemo = document.getElementById('anh-demo');
+    const cacNut = document.querySelectorAll('.nut');
+
+    cacNut.forEach(function (nut) {
+      nut.addEventListener('click', function () {
+        const nutDangChon = document.querySelector('.nut.dang-chon');
+        if (nutDangChon) {
+          nutDangChon.classList.remove('dang-chon');
+        }
+        nut.classList.add('dang-chon');
+        anhDemo.className = 'anh-hieu-ung hieu-ung-' + nut.dataset.effect;
+      });
+    });
+  </script>
+</body>
+</html>
