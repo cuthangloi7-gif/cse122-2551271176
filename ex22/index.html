@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bài 22 — Chế độ Sáng / Tối với CSS Variables &amp; JavaScript</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="khung-trang">
+
+    <header class="thanh-dau">
+      <h1 class="thanh-dau-tieu-de">Chế độ Tối / Sáng</h1>
+      <button type="button" class="cong-gat" id="cong-gat" role="switch" aria-checked="false"
+        aria-label="Bật hoặc tắt chế độ tối">
+        <span class="cong-gat-nam"></span>
+      </button>
+    </header>
+
+    <main class="noi-dung">
+      <article class="the">
+        <h2 class="the-tieu-de">Biến CSS (CSS Variables)</h2>
+        <p class="the-noi-dung">Toàn bộ màu sắc được khai báo trong <code>:root</code> và ghi đè bằng class
+          <code>.toi</code>.</p>
+      </article>
+
+      <article class="the">
+        <h2 class="the-tieu-de">Chuyển đổi bằng JavaScript</h2>
+        <p class="the-noi-dung">Nút gạt thêm/bỏ class <code>.toi</code> trên <code>&lt;body&gt;</code> — mọi thành phần
+          tự đổi màu.</p>
+      </article>
+
+      <article class="the">
+        <h2 class="the-tieu-de">Chuyển màu mượt</h2>
+        <p class="the-noi-dung">Dùng <code>transition</code> để màu nền và chữ chuyển dần, không bị giật.</p>
+      </article>
+
+      <p class="trang-thai" id="trang-thai">Đây là giao diện ở chế độ SÁNG (đang tắt).</p>
+    </main>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

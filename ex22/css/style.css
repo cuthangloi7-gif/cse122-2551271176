@@ -1,0 +1,158 @@
+/* Bài 22 — Chế độ Sáng / Tối dùng CSS Variables + JavaScript
+   Bảng màu khai báo một lần, ghi đè theo class .toi */
+
+:root {
+  /* Bảng màu chế độ Sáng */
+  --nen: #ffffff;
+  --chu: #0f172a;
+  --the: #f1f5f9;
+  --vien: #e2e8f0;
+  --nhan: #2563eb;
+}
+
+body.toi {
+  /* Bảng màu chế độ Tối */
+  --nen: #0f172a;
+  --chu: #e2e8f0;
+  --the: #1e293b;
+  --vien: #334155;
+  --nhan: #60a5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 20px 56px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--chu);
+  background: var(--nen);
+  transition: background-color .4s ease, color .4s ease;
+}
+
+code {
+  padding: 1px 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: .88em;
+  color: var(--nhan);
+  background: var(--vien);
+  border-radius: 4px;
+  transition: background-color .4s ease, color .4s ease;
+}
+
+.khung-trang {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+/* ==== Thanh đầu trang ==== */
+.thanh-dau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 6px 4px 22px;
+  border-bottom: 1px solid var(--vien);
+  transition: border-color .4s ease;
+}
+
+.thanh-dau-tieu-de {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* ==== Nút gạt 64 x 32 ==== */
+.cong-gat {
+  position: relative;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 32px;
+  padding: 0;
+  cursor: pointer;
+  background: var(--vien);
+  border: 1px solid var(--vien);
+  border-radius: 999px;
+  transition: background-color .35s ease, border-color .35s ease;
+}
+
+.cong-gat:focus-visible {
+  outline: 3px solid var(--nhan);
+  outline-offset: 3px;
+}
+
+.cong-gat-nam {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, .35);
+  transition: transform .35s ease;
+}
+
+body.toi .cong-gat {
+  background: var(--nhan);
+  border-color: var(--nhan);
+}
+
+body.toi .cong-gat-nam {
+  transform: translateX(32px);
+}
+
+/* ==== Nội dung ==== */
+.noi-dung {
+  padding-top: 24px;
+}
+
+.the {
+  padding: 18px 22px 20px;
+  background: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: 10px;
+  transition: background-color .4s ease, border-color .4s ease;
+}
+
+.the+.the {
+  margin-top: 18px;
+}
+
+.the-tieu-de {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--nhan);
+  transition: color .4s ease;
+}
+
+.the-noi-dung {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.trang-thai {
+  margin: 20px 2px 0;
+  font-size: .85rem;
+  opacity: .75;
+}
+
+/* ==== Màn hình hẹp ==== */
+@media (max-width: 560px) {
+  body {
+    padding: 20px 14px 40px;
+  }
+
+  .thanh-dau-tieu-de {
+    font-size: 1.25rem;
+  }
+
+  .the {
+    padding: 16px 18px 18px;
+  }
+}
