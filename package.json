@@ -1,0 +1,10 @@
+{
+  "name": "cse122-2551271176",
+  "version": "1.0.0",
+  "description": "Bai tap mon CSE122 - Lap trinh tuong tac voi JavaScript",
+  "private": true,
+  "scripts": {
+    "start": "live-server",
+    "serve": "python -m http.server 8000"
+  }
+}
