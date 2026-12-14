@@ -1,0 +1,96 @@
+/* Bai 12 - Ung dung in lich to theo Ngay - Thang - Nam
+   CSE122 - Lap trinh tuong tac voi JavaScript */
+
+:root {
+  --color-red: #c62828;
+  --color-blue: #1565c0;
+  --color-text: #212121;
+  --frame-bg: rgba(255, 255, 255, 0.94);
+  --calendar-bg: #ffffff;
+  --calendar-border: #cccccc;
+  --form-border: #1565c0;
+  --button-bg: #607d8b;
+  --button-text: #ffffff;
+  --frame-width: 420px;
+  --frame-radius: 10px;
+  --frame-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--color-text);
+  background: #e8eef4 url("../images/nen.gif") repeat;
+}
+
+.khung-bai {
+  width: 100%;
+  max-width: var(--frame-width);
+  background: var(--frame-bg);
+  border-radius: var(--frame-radius);
+  box-shadow: var(--frame-shadow);
+  padding: 24px 20px;
+}
+
+.tieu-de {
+  margin: 0 0 18px;
+  font-size: 20px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-blue);
+}
+
+/* --- To lich bloc --- */
+.to-lich {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--calendar-border);
+  border-radius: 8px;
+  background: var(--calendar-bg);
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.nam {
+  font-size: 14px;
+  color: var(--color-red);
+}
+
+.thang {
+  font-size: 18px;
+  color: var(--color-blue);
+}
+
+.ngay {
+  font-size: 52px;
+  font-weight: bold;
+  line-height: 1.1;
+  color: var(--color-red);
+}
+
+.thu {
+  font-size: 18px;
+  color: var(--color-blue);
+}
+
+/* --- Loi chao theo gio --- */
+.chao {
+  margin: 16px 0;
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+  color: var(--color-red);
+}
+
