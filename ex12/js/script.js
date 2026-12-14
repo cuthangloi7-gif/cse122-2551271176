@@ -33,7 +33,7 @@ function ngayHopLe(nam, thang, ngay) {
 
 function veToLich(nam, thang, ngay) {
   if (!ngayHopLe(nam, thang, ngay)) {
-    alert("Ngay " + ngay + "/" + thang + "/" + nam + " khong hop le. Vui long kiem lai.");
+    alert("Ngày " + ngay + "/" + thang + "/" + nam + " không hợp lệ. Vui lòng kiểm tra lại.");
     return;
   }
 
@@ -64,7 +64,7 @@ formLich.addEventListener("submit", function (event) {
   const nam = parseInt(inputNam.value, 10);
 
   if (Number.isNaN(ngay) || Number.isNaN(thang) || Number.isNaN(nam)) {
-    alert("Vui long nhap du Ngay, Thang, Nam.");
+    alert("Vui lòng nhập đủ Ngày, Tháng, Năm.");
     return;
   }
 
