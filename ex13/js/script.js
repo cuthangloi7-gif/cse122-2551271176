@@ -48,3 +48,19 @@ function capNhat() {
 
 capNhat();
 setInterval(capNhat, 1000);
+
+// --- Loi chao theo gio hien tai ---
+const elLoiChao = document.getElementById("loi-chao");
+
+function hienLoiChao() {
+  const gio = new Date().getHours();
+  let loiChao = "Chào buổi tối";
+  if (gio < 12) {
+    loiChao = "Chào buổi sáng";
+  } else if (gio < 18) {
+    loiChao = "Chào buổi chiều";
+  }
+  elLoiChao.textContent = loiChao;
+}
+
+hienLoiChao();
