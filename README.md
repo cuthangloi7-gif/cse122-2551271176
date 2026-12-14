@@ -25,6 +25,7 @@ Bài nổi bật:
 | ex02 | Tour "Hành trình Trung Hoa" |
 | ex11 | Thư viện ảnh danh thắng Việt Nam (figure/figcaption) |
 | ex12 | Ứng dụng in lịch tờ theo Ngày - Tháng - Năm |
+| ex13 | Đồng hồ số điện tử thời gian thực (setInterval + ảnh LED GIF) |
 | ex20 | Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter |
 | ex22 | Chuyển đổi giao diện Sáng/Tối với CSS Variables |
 
@@ -58,6 +59,12 @@ thứ trong tuần được tính tự động bằng `Intl.DateTimeFormat('vi-V
 lời chào (sáng/chiều/tối) lấy theo giờ thực tế của máy.
 
 ![Kết quả Bài 12](ex12/screenshots/ex12-result.png)
+
+### Kết quả Bài 13 - Đồng hồ số điện tử (setInterval)
+
+Đồng hồ chạy realtime trên nền đen, 6 chữ số LED render từ ảnh `images/00.gif` - `images/09.gif`,
+dấu hai chấm `haicham.gif` tự nhấp nháy. Mỗi giây `setInterval(capNhat, 1000)` tách chữ số bằng
+`Math.floor(n / 10)` và `n % 10` để đổi ảnh; lời chào ("Chào buổi sáng/chiều/tối") lấy theo giờ máy.
 
 ## Author / Contact (Tác giả)
 
