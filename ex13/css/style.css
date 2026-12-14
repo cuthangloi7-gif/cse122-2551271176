@@ -66,3 +66,30 @@ body {
 .hai-cham {
   display: block;
 }
+
+/* --- Loi chao theo gio --- */
+.chao {
+  margin: 22px 0 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 6vw, 40px);
+  font-weight: bold;
+  text-align: center;
+  color: var(--color-red);
+}
+
+.cuoi-trang {
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: center;
+  color: #757575;
+}
+
+/* --- Hieu ung hover --- */
+.so {
+  transform: scale(1);
+  transition: transform 0.2s ease;
+}
+
+.so:hover {
+  transform: scale(1.08);
+}
