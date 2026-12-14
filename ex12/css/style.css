@@ -149,3 +149,25 @@ body {
   transform: translateY(1px);
 }
 
+/* --- Responsive --- */
+@media (max-width: 680px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .khung-bai {
+    padding: 16px 12px;
+  }
+
+  .tieu-de {
+    font-size: 17px;
+  }
+
+  .ngay {
+    font-size: 42px;
+  }
+
+  .o-nhap input {
+    width: 64px;
+  }
+}
