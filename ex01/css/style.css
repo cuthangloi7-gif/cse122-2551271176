@@ -1,9 +1,10 @@
 :root {
-    --nen-khung: #FFFDE7;
-    --vien-khung: #9E9E9E;
-    --nen-tieu-de: #FFD9E6;
-    --mau-do: #D40000;
-    --mau-xanh: #0033CC;
+    --frame-bg: #FFFDE7;
+    --frame-border: #9E9E9E;
+    --title-bg: #FFD9E6;
+    --color-red: #D40000;
+    --color-blue: #0033CC;
+    --frame-width: 640px;
 }
 
 * {
@@ -16,25 +17,27 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 24px 12px;
     font-family: "Times New Roman", Times, serif;
 }
 
 .khung-tho {
-    width: 640px;
-    flex-shrink: 0;
+    width: 100%;
+    max-width: var(--frame-width);
     padding: 24px;
     text-align: center;
-    background: var(--nen-khung);
-    border: 1px solid var(--vien-khung);
+    background: var(--frame-bg);
+    border: 1px solid var(--frame-border);
 }
 
 .khung-tho h1 {
     margin: 0 0 20px;
     padding: 6px 0;
-    font-size: 26px;
+    font-size: clamp(20px, 5vw, 26px);
     font-weight: bold;
-    color: var(--mau-do);
-    background: var(--nen-tieu-de);
+    text-transform: uppercase;
+    color: var(--color-red);
+    background: var(--title-bg);
 }
 
 .kho {
@@ -44,16 +47,36 @@ body {
 }
 
 .kho.xanh {
-    color: var(--mau-xanh);
+    color: var(--color-blue);
 }
 
 .kho.do {
-    color: var(--mau-do);
+    color: var(--color-red);
 }
 
 .khung-tho hr {
     width: 55%;
     border: 0;
-    border-top: 1px solid var(--mau-xanh);
+    border-top: 1px solid var(--color-blue);
     margin: 16px auto;
+}
+
+.chu-ho {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #757575;
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .khung-tho {
+        padding: 16px 12px;
+    }
+
+    .kho {
+        line-height: 1.6;
+    }
 }
