@@ -26,6 +26,7 @@ Bài nổi bật:
 | ex11 | Thư viện ảnh danh thắng Việt Nam (figure/figcaption) |
 | ex12 | Ứng dụng in lịch tờ theo Ngày - Tháng - Năm |
 | ex13 | Đồng hồ số điện tử thời gian thực (setInterval + ảnh LED GIF) |
+| ex14 | Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam (lưới CSS Grid + render thẻ từ mảng JS) |
 | ex20 | Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter |
 | ex22 | Chuyển đổi giao diện Sáng/Tối với CSS Variables |
 
@@ -65,6 +66,35 @@ lời chào (sáng/chiều/tối) lấy theo giờ thực tế của máy.
 Đồng hồ chạy realtime trên nền đen, 6 chữ số LED render từ ảnh `images/00.gif` - `images/09.gif`,
 dấu hai chấm `haicham.gif` tự nhấp nháy. Mỗi giây `setInterval(capNhat, 1000)` tách chữ số bằng
 `Math.floor(n / 10)` và `n % 10` để đổi ảnh; lời chào ("Chào buổi sáng/chiều/tối") lấy theo giờ máy.
+
+### Kết quả Bài 14 - Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam
+
+Mảng đối tượng `wonders` trong `js/script.js` lưu dữ liệu 6 kỳ quan (tên, mô tả, ảnh);
+hàm `taoTheKyQuan()` dùng `document.createElement` kết xuất mỗi thẻ `<article>` động,
+xếp theo lưới CSS Grid 3 cột × 2 hàng (`repeat(3, 1fr)`), ảnh `object-fit: cover` cao 150px,
+header nền xanh lá `#2E7D32` chữ vàng `#FFEB3B`. Responsive 2 cột @680px, 1 cột @420px, có dark mode.
+
+## Cấu trúc repository
+
+```
+cse122-2551271176/
+├── README.md
+├── package.json
+├── .gitignore
+├── ex01/ ... ex12/       # Các bài 01-12 (thơ, tour, bảng, form, hiệu ứng ảnh...)
+├── ex13/                 # Đồng hồ số điện tử setInterval
+├── ex14/                 # 6 kỳ quan thiên nhiên Việt Nam (CSS Grid + JS render)
+└── ex18/ ... ex24/       # Các bài 18-24
+```
+
+Mỗi thư mục `exNN/` gồm `index.html`, `css/style.css`, `js/script.js`, `images/`
+và `screenshots/` (khi có). Tên tệp/thư mục viết thường, tiếng Anh, nối bằng dấu gạch ngang.
+
+## License
+
+Bài tập cá nhân phục vụ mục đích học tập môn CSE122. Mã nguồn trong repository
+được cấp phép [MIT](https://opensource.org/licenses/MIT) — tự do sử dụng, tham khảo
+với ghi credit tác giả (Cù Thắng Lợi, MSSV 2551271176).
 
 ## Author / Contact (Tác giả)
 
