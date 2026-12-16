@@ -70,9 +70,16 @@ dấu hai chấm `haicham.gif` tự nhấp nháy. Mỗi giây `setInterval(capNh
 ### Kết quả Bài 14 - Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam
 
 Mảng đối tượng `wonders` trong `js/script.js` lưu dữ liệu 6 kỳ quan (tên, mô tả, ảnh);
-hàm `taoTheKyQuan()` dùng `document.createElement` kết xuất mỗi thẻ `<article>` động,
-xếp theo lưới CSS Grid 3 cột × 2 hàng (`repeat(3, 1fr)`), ảnh `object-fit: cover` cao 150px,
-header nền xanh lá `#2E7D32` chữ vàng `#FFEB3B`. Responsive 2 cột @680px, 1 cột @420px, có dark mode.
+hàm `createWonderCard()` dùng `document.createElement` kết xuất mỗi thẻ `<article>` động,
+còn `renderWonders()` ghép cả sáu thẻ vào lưới bằng `DocumentFragment`.
+Lưới CSS Grid 3 cột × 2 hàng (`repeat(3, 1fr)`), ảnh `object-fit: cover` cao 150px,
+header nền xanh lá `#2E7D32` chữ vàng `#FFEB3B`. Có dark mode và `@media print`.
+
+![Kết quả Bài 14 - lưới 3 cột trên desktop](ex14/screenshots/ex14-result.png)
+
+Responsive: lưới rút về 2 cột từ 680px và 1 cột từ 420px (kiểm chứng bằng DevTools responsive mode).
+
+![Kết quả Bài 14 - 2 cột @500px và 1 cột @380px](ex14/screenshots/ex14-responsive.png)
 
 ## Cấu trúc repository
 
