@@ -33,7 +33,7 @@ var wonders = [
     }
 ];
 
-function taoTheKyQuan(wonder, order) {
+function createWonderCard(wonder, order) {
     var card = document.createElement("article");
     card.className = "card";
     card.style.animationDelay = (order - 1) * 0.08 + "s";
@@ -58,7 +58,7 @@ function taoTheKyQuan(wonder, order) {
     return card;
 }
 
-function hienThiKyQuan() {
+function renderWonders() {
     var grid = document.getElementById("wonders-grid");
     if (!grid) {
         return;
@@ -66,9 +66,9 @@ function hienThiKyQuan() {
 
     var fragment = document.createDocumentFragment();
     wonders.forEach(function (wonder, index) {
-        fragment.appendChild(taoTheKyQuan(wonder, index + 1));
+        fragment.appendChild(createWonderCard(wonder, index + 1));
     });
     grid.appendChild(fragment);
 }
 
-hienThiKyQuan();
+renderWonders();
