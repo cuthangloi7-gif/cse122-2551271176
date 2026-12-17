@@ -105,3 +105,81 @@ body {
     text-align: center;
 }
 
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--key-gap);
+}
+
+.key {
+    min-height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    appearance: none;
+    background: var(--color-key-neutral);
+    color: var(--color-key-text);
+    font-family: var(--font-mono);
+    font-size: clamp(17px, 4.6vw, 20px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.key:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.18);
+}
+
+.key:active {
+    transform: translateY(1px) scale(0.97);
+    filter: brightness(0.88);
+}
+
+.key:focus-visible {
+    outline: 2px solid var(--color-screen-text);
+    outline-offset: 2px;
+}
+
+.key-zero {
+    grid-column: span 2;
+}
+
+.key-equals {
+    grid-column: span 4;
+    background: var(--color-key-equals);
+}
+
+.key-operator {
+    background: var(--color-key-operator);
+}
+
+.key-clear {
+    background: var(--color-key-clear);
+    text-transform: uppercase;
+}
+
+.keypad-note {
+    margin: 12px 2px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    color: #94a3b8;
+}
+
+.keypad-note code {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: rgba(148, 163, 184, 0.16);
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.site-footer {
+    flex-shrink: 0;
+    padding: 14px 20px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
