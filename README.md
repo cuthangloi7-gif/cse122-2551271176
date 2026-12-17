@@ -27,6 +27,7 @@ Bài nổi bật:
 | ex12 | Ứng dụng in lịch tờ theo Ngày - Tháng - Năm |
 | ex13 | Đồng hồ số điện tử thời gian thực (setInterval + ảnh LED GIF) |
 | ex14 | Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam (lưới CSS Grid + render thẻ từ mảng JS) |
+| ex15 | Máy tính bỏ túi (lưới keypad 4 cột + tính biểu thức an toàn bằng shunting-yard) |
 | ex20 | Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter |
 | ex22 | Chuyển đổi giao diện Sáng/Tối với CSS Variables |
 
@@ -81,6 +82,53 @@ Responsive: lưới rút về 2 cột từ 680px và 1 cột từ 420px (kiểm 
 
 ![Kết quả Bài 14 - 2 cột @500px và 1 cột @380px](ex14/screenshots/ex14-responsive.png)
 
+### Kết quả Bài 15 - Máy tính bỏ túi đơn giản (Calculator)
+
+Keypad dựng bằng CSS Grid `repeat(4, 1fr)`, nút `0` mở rộng `grid-column: span 2`,
+nút `=` chiếm trọn hàng cuối. Màn hình dùng phông monospace, căn phải, hai dòng:
+dòng trên là biểu thức đang nhập, dòng dưới là kết quả cỡ lớn `clamp(26px, 9vw, 34px)`.
+
+JavaScript **không dùng `eval`**. Biểu thức được tách token, chuyển sang dạng Ba Lan đảo
+(shunting-yard) rồi mới tính, nên có ưu tiên phép nhân/chia trước cộng/trừ, hỗ trợ ngoặc đơn lồng nhau,
+dấu trừ một ngôi (`-5 + 3`), nhân ngầm (`2(3+4)` = 14) và báo lỗi thay vì âm thầm trả `NaN`:
+
+| Nhập | Kết quả |
+|------|---------|
+| `12 + 8 × 3` | `36` |
+| `(2 + 3) × 4` | `20` |
+| `10 ÷ 4` | `2.5` |
+| `5 % 3` | `2` (phép chia lấy dư) |
+| `5 ÷ 0` | `Lỗi` — "Không thể chia cho 0" |
+
+Máy tính cập nhật kết quả ngay khi gõ (live preview) và nhận cả bàn phím vật lý:
+`số`, `.`, `+ - * / %`, `( )`, `Enter` để tính, `Backspace` xóa một ký tự, `Esc` xóa hết.
+
+![Kết quả Bài 15 - máy tính trên desktop](ex15/screenshots/ex15-result.png)
+
+Responsive: vỏ máy tính dùng `width: 100%` + `max-width: 320px`, keypad gọn lại ở 680px và 420px.
+
+![Kết quả Bài 15 - 620px và 380px](ex15/screenshots/ex15-responsive.png)
+
+#### Đối chiếu tên gọi với đề bài
+
+Đề mô tả các selector bằng tiếng Việt (`.man-hinh`, `.phep-tinh`, `.ket-qua`, `.may-tinh`), nhưng
+Quy tắc đặt tên của quy chuẩn nộp bài yêu cầu "không dùng tiếng Việt, kể cả không dấu".
+Phần tên tệp/thư mục được áp dụng cho cả định danh trong code, nên bài này dùng tên tiếng Anh
+và giữ nguyên toàn bộ mã màu, kích thước mà đề quy định:
+
+| Tên trong đề | Tên dùng trong code |
+|--------------|---------------------|
+| `.may-tinh` | `.calculator` |
+| `.man-hinh` | `.screen` |
+| `.phep-tinh` | `.expression` |
+| `.ket-qua` | `.result` |
+
+Ngoài ra đề ghi "bàn phím lưới 4 cột × 5 hàng", nhưng danh sách nút của đề gồm 20 nút
+(10 nút số, dấu `.`, 5 phép toán `+ − × ÷ %`, 2 dấu ngoặc `( )`, nút `C` và nút `=`)
+mà nút `0` lại chiếm 2 ô, tổng cộng cần 21 ô — nhiều hơn lưới 4 × 5 = 20 ô. Bài làm giữ đúng `repeat(4, 1fr)`
+và `0 { grid-column: span 2 }` theo trọng tâm kỹ thuật, và thêm một hàng cho nút `=`
+để đủ chỗ cho toàn bộ nút mà không bỏ sót yêu cầu nào.
+
 ## Cấu trúc repository
 
 ```
@@ -91,6 +139,7 @@ cse122-2551271176/
 ├── ex01/ ... ex12/       # Các bài 01-12 (thơ, tour, bảng, form, hiệu ứng ảnh...)
 ├── ex13/                 # Đồng hồ số điện tử setInterval
 ├── ex14/                 # 6 kỳ quan thiên nhiên Việt Nam (CSS Grid + JS render)
+├── ex15/                 # Máy tính bỏ túi (CSS Grid keypad + shunting-yard)
 └── ex18/ ... ex24/       # Các bài 18-24
 ```
 
