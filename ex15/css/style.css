@@ -235,3 +235,17 @@ body {
     }
 }
 
+@media print {
+    body {
+        background: #ffffff;
+        min-height: 0;
+    }
+
+    .calculator {
+        box-shadow: none;
+    }
+
+    .keypad {
+        display: none;
+    }
+}
