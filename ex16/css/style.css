@@ -158,6 +158,18 @@ body {
     border-bottom: 0;
 }
 
+.task-item:hover .task-check {
+    border-color: var(--color-primary);
+}
+
+.task-item:hover .task-name {
+    color: var(--color-primary);
+}
+
+.task-item.is-done:hover .task-name {
+    color: var(--color-done-text);
+}
+
 .task-check {
     position: relative;
     flex-shrink: 0;
