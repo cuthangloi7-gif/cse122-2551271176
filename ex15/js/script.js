@@ -248,3 +248,192 @@ function calculate(rawExpression) {
     return roundResult(value);
 }
 
+var expressionEl = document.getElementById("expression");
+var resultEl = document.getElementById("result");
+var keypadEl = document.getElementById("keypad");
+
+var expression = "";
+var justEvaluated = false;
+
+function toDisplayChar(mathChar) {
+    return Object.prototype.hasOwnProperty.call(MATH_TO_DISPLAY, mathChar) ? MATH_TO_DISPLAY[mathChar] : mathChar;
+}
+
+function endsWithOperator() {
+    return /[+−×÷%]$/.test(expression);
+}
+
+function currentNumberHasDot() {
+    var index = expression.length - 1;
+    while (index >= 0) {
+        var char = expression.charAt(index);
+        if (char === ".") {
+            return true;
+        }
+        if (!isDigit(char)) {
+            break;
+        }
+        index -= 1;
+    }
+    return false;
+}
+
+function openParentheses() {
+    var count = 0;
+    for (var index = 0; index < expression.length; index += 1) {
+        if (expression.charAt(index) === "(") {
+            count += 1;
+        } else if (expression.charAt(index) === ")") {
+            count -= 1;
+        }
+    }
+    return count;
+}
+
+function formatResult(value) {
+    var text = String(value);
+    if (text.length > 14) {
+        text = value.toExponential(6).replace(/\.?0+e/, "e");
+    }
+    return text;
+}
+
+function previewResult() {
+    if (expression === "" || endsWithOperator()) {
+        return "0";
+    }
+    try {
+        return formatResult(calculate(expression));
+    } catch (error) {
+        return "0";
+    }
+}
+
+function renderScreen() {
+    expressionEl.textContent = expression === "" ? " " : expression;
+    resultEl.textContent = previewResult();
+}
+
+function appendValue(value) {
+    if (!value) {
+        return;
+    }
+
+    if (justEvaluated) {
+        if (/[0-9.(]/.test(value)) {
+            expression = "";
+        }
+        justEvaluated = false;
+    }
+
+    if (expression.length >= MAX_EXPRESSION_LENGTH) {
+        return;
+    }
+
+    if (isDigit(value)) {
+        expression += value;
+    } else if (value === ".") {
+        if (currentNumberHasDot()) {
+            return;
+        }
+        expression += ".";
+    } else if (value === "(") {
+        if (expression !== "" && /[0-9)]$/.test(expression)) {
+            expression += "×";
+        }
+        expression += "(";
+    } else if (value === ")") {
+        if (expression === "" || endsWithOperator() || openParentheses() === 0) {
+            return;
+        }
+        expression += ")";
+    } else if (expression === "") {
+        if (value !== "−") {
+            return;
+        }
+        expression = "−";
+    } else if (endsWithOperator()) {
+        expression = expression.slice(0, -1) + value;
+    } else {
+        expression += value;
+    }
+
+    renderScreen();
+}
+
+function clearScreen() {
+    expression = "";
+    justEvaluated = false;
+    renderScreen();
+}
+
+function removeLastChar() {
+    if (justEvaluated) {
+        clearScreen();
+        return;
+    }
+    expression = expression.slice(0, -1);
+    renderScreen();
+}
+
+function evaluateAndShow() {
+    if (expression === "" || endsWithOperator()) {
+        return;
+    }
+
+    try {
+        var text = formatResult(calculate(expression));
+        expressionEl.textContent = expression + " =";
+        resultEl.textContent = text;
+        expression = text;
+        justEvaluated = true;
+    } catch (error) {
+        expressionEl.textContent = error.message;
+        resultEl.textContent = "Lỗi";
+    }
+}
+
+keypadEl.addEventListener("click", function (event) {
+    var button = event.target.closest("button[data-value], button[data-action]");
+    if (!button) {
+        return;
+    }
+
+    var action = button.getAttribute("data-action");
+    if (action === "clear") {
+        clearScreen();
+    } else if (action === "evaluate") {
+        evaluateAndShow();
+    } else {
+        appendValue(button.getAttribute("data-value"));
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+    }
+
+    var focusedButton = event.target && event.target.tagName === "BUTTON";
+    if (focusedButton && (event.key === "Enter" || event.key === " ")) {
+        return;
+    }
+
+    var key = event.key;
+
+    if (isDigit(key) || key === "." || key === "(" || key === ")" || "+-*/%".indexOf(key) !== -1) {
+        event.preventDefault();
+        appendValue(toDisplayChar(key));
+    } else if (key === "Enter" || key === "=") {
+        event.preventDefault();
+        evaluateAndShow();
+    } else if (key === "Backspace") {
+        event.preventDefault();
+        removeLastChar();
+    } else if (key === "Escape" || key === "Delete" || key.toLowerCase() === "c") {
+        event.preventDefault();
+        clearScreen();
+    }
+});
+
+renderScreen();
