@@ -290,6 +290,30 @@ body {
     border: 0;
 }
 
+.app-title {
+    text-wrap: balance;
+}
+
+.app-tagline,
+.summary,
+.page-note {
+    text-wrap: pretty;
+}
+
+@media (hover: none) {
+    .task-item:hover .task-check {
+        border-color: #c4b5fd;
+    }
+
+    .task-item:hover .task-name {
+        color: var(--color-heading);
+    }
+
+    .task-item.is-done:hover .task-name {
+        color: var(--color-done-text);
+    }
+}
+
 @media (max-width: 680px) {
     .page {
         padding: 22px 12px;
