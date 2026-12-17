@@ -28,6 +28,7 @@ Bài nổi bật:
 | ex13 | Đồng hồ số điện tử thời gian thực (setInterval + ảnh LED GIF) |
 | ex14 | Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam (lưới CSS Grid + render thẻ từ mảng JS) |
 | ex15 | Máy tính bỏ túi (lưới keypad 4 cột + tính biểu thức an toàn bằng shunting-yard) |
+| ex16 | Ứng dụng danh sách việc cần làm — To-do List (mảng trạng thái + thêm/xoá/toggle DOM) |
 | ex20 | Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter |
 | ex22 | Chuyển đổi giao diện Sáng/Tối với CSS Variables |
 
@@ -129,6 +130,48 @@ mà nút `0` lại chiếm 2 ô, tổng cộng cần 21 ô — nhiều hơn lư�
 và `0 { grid-column: span 2 }` theo trọng tâm kỹ thuật, và thêm một hàng cho nút `=`
 để đủ chỗ cho toàn bộ nút mà không bỏ sót yêu cầu nào.
 
+### Kết quả Bài 16 - Ứng dụng Danh sách việc cần làm (To-do List)
+
+Toàn bộ danh sách nằm trong mảng trạng thái `tasks` (`{ id, text, done }`) ở `js/script.js`.
+Mỗi thao tác chỉ sửa mảng rồi gọi lại `render()` — hàm này dựng `<li>` bằng `document.createElement`
+và ghép cả danh sách vào `<ul>` qua `DocumentFragment`, nên DOM luôn là "hàm" của state.
+
+| Thao tác | Cách hoạt động |
+|----------|----------------|
+| Thêm việc | `<form>` bắt cả nút **Thêm** lẫn phím **Enter**; ô nhập tự xóa trắng và được focus lại |
+| Đổi trạng thái | Bấm vào dòng hoặc ô vuông → class `is-done` (ô vuông tô `#6d28d9`, chữ gạch ngang `#9ca3af`) |
+| Xoá việc | Nút **Xoá** (`#fde2e2` / `#b91c1c`) → `tasks.splice()` rồi render lại |
+| Bộ đếm | Footer tự cập nhật "Còn X việc chưa hoàn thành" sau mỗi thao tác, có `aria-live="polite"` |
+
+Chuột chỉ cần **một listener duy nhất** đặt trên `<ul>` (event delegation): `event.target.closest(".task-item")`
+xác định dòng, `closest(".delete-btn")` phân nhánh xoá hay toggle — thêm/xoá bao nhiêu dòng cũng không gắn thêm listener.
+Việc nhập được `trim()` và gộp khoảng trắng, chặn rỗng, giới hạn 120 ký tự. Danh sách rỗng hiển thị dòng
+"Danh sách chưa có việc nào." thay vì `<ul>` trống.
+
+![Kết quả Bài 16 - ứng dụng trên desktop](ex16/screenshots/ex16-result.png)
+
+Responsive: khung ứng dụng dùng `width: 100%` + `max-width: 600px` (không khóa cứng 600px),
+padding rút gọn ở 680px, hàng nhập liệu xuống dòng và nút "Thêm" chiếm hết chiều ngang ở 420px.
+Kèm `@media (prefers-color-scheme: dark)`, `prefers-reduced-motion` và `@media print`.
+
+![Kết quả Bài 16 - 480px và 360px](ex16/screenshots/ex16-responsive.png)
+
+#### Đối chiếu tên gọi với đề bài
+
+Đề mô tả selector bằng tiếng Việt (`.ung-dung`, `.thanh-nhap`, `.o-kiem`, `.ten-viec`, `.nut-xoa`, `.chan-trang`),
+nhưng Quy tắc đặt tên của quy chuẩn nộp bài yêu cầu "không dùng tiếng Việt, kể cả không dấu".
+Bài này dùng tên tiếng Anh và giữ nguyên toàn bộ mã màu, kích thước mà đề quy định:
+
+| Tên trong đề | Tên dùng trong code |
+|--------------|---------------------|
+| `<article class="ung-dung">` | `<article class="todo-app">` |
+| `<form class="thanh-nhap">` | `<form class="task-form">` |
+| `.o-kiem` | `.task-check` |
+| `.ten-viec` | `.task-name` |
+| `li.done` | `li.is-done` |
+| `<button class="nut-xoa">` | `<button class="delete-btn">` |
+| `.chan-trang` | `.app-footer` / `.summary` |
+
 ## Cấu trúc repository
 
 ```
@@ -140,6 +183,7 @@ cse122-2551271176/
 ├── ex13/                 # Đồng hồ số điện tử setInterval
 ├── ex14/                 # 6 kỳ quan thiên nhiên Việt Nam (CSS Grid + JS render)
 ├── ex15/                 # Máy tính bỏ túi (CSS Grid keypad + shunting-yard)
+├── ex16/                 # To-do List (mảng trạng thái + event delegation)
 └── ex18/ ... ex24/       # Các bài 18-24
 ```
 
