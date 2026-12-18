@@ -33,6 +33,7 @@ Bài nổi bật:
 | ex20 | Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter |
 | ex22 | Chuyển đổi giao diện Sáng/Tối với CSS Variables |
 | ex25 | Trang du lịch CSE.TLU Travel dựng bằng Bootstrap 6 (navbar drawer + lưới 12 cột) |
+| ex26 | Form đăng ký CLB Lập trình Web bằng Bootstrap 6 (`md:col-6` + `data-bs-validate` + JS `checkValidity`) |
 
 ## Installation (Cài đặt)
 
@@ -280,6 +281,78 @@ tên lớp Bootstrap 6 đã kiểm chứng trong `bootstrap.min.css` / `bootstra
 | `.navbar-toggler-icon` | giữ nguyên | v6 vẫn có `.navbar-toggler` và `.navbar-toggler-icon` |
 | `images/1-vinh-ha-long.jpg`, `images/3-thac-ban-gioc.jpg`, `images/4-fansipan.jpg` | giữ nguyên | phần "Tài nguyên hình ảnh" của đề liệt kê đúng ba tên tệp này; quy tắc "không dùng tiếng Việt, kể cả không dấu" áp dụng cho tên lớp/id/tệp do người học tự đặt, còn ở đây tên tệp do đề ấn định và đường dẫn nạp ảnh phải khớp |
 
+### Kết quả Bài 26 - Form đăng ký CLB Lập trình Web (Bootstrap 6)
+
+Biểu mẫu dựng bằng Bootstrap **6.0.0-alpha.2** nạp CDN (`<link>` trong `<head>`,
+`bootstrap.bundle.min.js` dạng `<script type="module">` đặt trước `</body>` rồi mới đến
+`js/script.js`), không dùng ảnh ngoài — favicon là SVG nhúng theo dạng data URI nên thư mục
+vẫn đúng cấu trúc đề yêu cầu: `index.html`, `css/style.css`, `js/script.js`.
+
+Khung form `<section class="card club-card shadow-sm mx-auto">` với `.club-card { max-width: 720px }`:
+đo ở chiều rộng 1280px thẻ rộng đúng **720px** và nằm giữa (`left: 280px = right: 280px`);
+ở 420px thẻ rộng 396px, thân thẻ dùng `p-7` = 24px rồi thắt xuống `var(--bs-spacer-4)` = 12px.
+
+Tiêu đề `<h1 class="card-header bg-success fg-contrast-success fw-bold fs-lg">` đo được nền
+`oklch(0.64 0.22 160)` (xanh lá), chữ trắng 255, `20px/24px w700` cao 41px ở desktop và
+`tự co còn 18.625px` ở 420px vì `.fs-lg` của v6 đã là `clamp()`.
+
+Lưới biểu mẫu `<form class="row g-5">` + `.md:col-6` (v6 đặt breakpoint trước tiện ích,
+nằm trong `@media (width>=768px)`): `gap: 16px`, mỗi ô **327px** và hai ô cùng hàng có
+`top` bằng nhau (90/90 và 176/176) — họ tên ↔ mã sinh viên, email ↔ lớp. Dưới 768px về một cột,
+đo ở 420px mỗi ô 370px và `top` lần lượt 64/150/236/322.
+
+Ô kỹ năng dùng `.col-12.form-group` + `.d-flex.flex-wrap.gap-7`; `.radio` đặt thẳng trên
+`<input>` không có lớp bọc, nhờ quy tắc `.form-field:has(>.check,>.radio) { grid-template-columns: auto 1fr }`
+của v6 (đo được `20px 403px`) nên nhãn nằm ngay cạnh ô tròn. Nhãn của radio/checkbox **không** mang
+`.form-label` vì `.form-label { grid-column: 1/-1 }` sẽ kéo nhãn xuống dòng riêng.
+`gap-7` = 24px ở desktop (ba lựa chọn cùng `top: 300px`), `@media (max-width: 680px)` thắt về 16px
+để cả ba vẫn xếp trong một hàng ở bản 420px (369px nội dung trong ô 370px).
+
+Kiểm tra dữ liệu theo cơ chế mới của v6 — `data-bs-validate` + `:user-invalid`, không có
+`.was-validated`; form thêm `novalidate` để `submit` kịp bắn và `checkValidity()` trong script thật sự chạy:
+
+- Bấm "Đăng ký ngay" khi trống: hộp `#ketQua` vẫn `display: none`, tiêu điểm chuyển về `#hoTen`
+  (trường sai đầu tiên) do `reportValidity()`, ba ô bắt buộc viền đỏ và vòng `focus-visible` đỏ
+  `oklch(0.799997 0.110025 20)`, trình duyệt tự hiện bong bóng giải thích.
+- Nhập hợp lệ rồi gửi: `#ketQua` bỏ `d-none` → `display: flex`, in đúng dòng
+  `Đăng ký thành công: Cù Thắng Lợi (2551271176 - 64KTPM1) | Kỹ năng: Bootstrap 6`,
+  kèm hiệu ứng `club-reveal` (đo `getAnimations()` = `running`). Trang không tải lại.
+- Bấm "Nhập lại": sự kiện `reset` ẩn hộp thông báo, xoá chữ và trả các giá trị mặc định
+  (`pledge` và `HTML5 / CSS3` được tick lại, ô text trống).
+- Text được ghi bằng `textContent`, không nối chuỗi vào `innerHTML` nên dữ liệu người nhập
+  không thể chèn thẻ; script cũng không dùng `alert()`.
+
+Về truy cập: mọi ô nhập có `<label for>` khớp `id`, nhóm radio mang `role="radiogroup"` +
+`aria-labelledby="skill-label"`, hộp kết quả mang `role="alert"`, có `<noscript>` báo trước khi
+JavaScript tắt, và trang chỉ có một heading duy nhất `<h1>` nằm trong `.card-header`.
+
+![Kết quả Bài 26 - desktop 1280px](ex26/screenshots/ex26-result.png)
+
+![Kết quả Bài 26 - gửi hợp lệ, hộp alert hiện thông báo](ex26/screenshots/ex26-success.png)
+
+![Kết quả Bài 26 - gửi khi trống, viền đỏ :user-invalid và không hiện alert](ex26/screenshots/ex26-invalid.png)
+
+![Kết quả Bài 26 - mobile 420px, một cột và nút chiếm hết bề rộng](ex26/screenshots/ex26-mobile.png)
+
+`css/style.css` bổ sung: `.club-card` khoá bề rộng, nhãn radio/checkbox `cursor: pointer` đổi màu
+khi hover, `.btn-solid:hover` nâng 1px, `@keyframes club-reveal` cho hộp kết quả, `clamp()`/`text-wrap: balance`
+cho tiêu đề và thông báo, `@media (hover: none)`, `(max-width: 680px)`, `(max-width: 420px)`,
+`(prefers-color-scheme: dark)`, `(prefers-reduced-motion: reduce)` và `@media print` (ẩn nút, bỏ bóng,
+mỗi `.form-field` không bị cắt đôi khi in). Ảnh 420px chụp trong `<iframe width="420">` rồi cắt lại,
+lý do ghi ở phần Bài 25.
+
+#### Đối chiếu tên gọi với đề bài
+
+| Đề bài ghi | Mã nguồn dùng | Lý do |
+|------------|----------------|-------|
+| `id="frmClb"`, `id="hoTen"`, `id="maSv"`, `id="lop"`, `id="ketQua"`, `name="kn"` | giữ nguyên | đề ấn định đúng các định danh này và `js/script.js` phải tra cứu theo chúng; quy tắc "không dùng tiếng Việt, kể cả không dấu" áp cho tên tệp/thư mục (đã là tiếng Anh: `index.html`, `css/style.css`, `js/script.js`) |
+| `<select class="form-control">` thay `.form-select` | `<select class="form-control" id="lop">` | đã kiểm tra trong `bootstrap.min.css` 6.0.0-alpha.2: `.form-select` xuất hiện 0 lần |
+| `input.radio` / `input.check` không bọc `.form-check` | `<input class="radio" type="radio" name="kn">` | `.form-check` cũng 0 lần trong CSS v6; kiểu ô tick do `.radio`/`.check` đảm nhiệm |
+| `button.btn-solid.theme-success` (không có `.btn`) | giữ nguyên | v6 gộp `.btn,.btn-link,.btn-icon,.btn-solid,.btn-outline,.btn-subtle,.btn-text` trong một quy tắc nền nên `.btn-solid` tự có padding/`min-height` (đo nút cao 38px) |
+| `data-bs-validate` | `<form id="frmClb" class="row g-5" data-bs-validate novalidate>` | thêm `novalidate` để luồng `preventDefault()` + `checkValidity()` chạy được; `.was-validated` 0 lần trong v6 |
+| `<div class="card-header ...">` | `<h1 class="card-header ...">` | trang cần một heading; đã đo `getComputedStyle` nên đổi thẻ không làm đổi nền/chữ/kích thước |
+| `<script src="js/script.js">` | `<script src="js/script.js" defer>` | nạp trước `</body>` theo đề; thêm `defer` để script chạy sau khi DOM có sẵn mà không chặn hiển thị |
+
 ## Cấu trúc repository
 
 ```
@@ -294,12 +367,15 @@ cse122-2551271176/
 ├── ex16/                 # To-do List (mảng trạng thái + event delegation)
 ├── ex17/                 # Kiểm tra dữ liệu biểu mẫu (regex email + đối chiếu mật khẩu)
 ├── ex18/ ... ex24/       # Các bài 18-24
-└── ex25/                 # Trang du lịch Bootstrap 6 (navbar drawer + lưới 12 cột)
+├── ex25/                 # Trang du lịch Bootstrap 6 (navbar drawer + lưới 12 cột)
+└── ex26/                 # Form đăng ký CLB Bootstrap 6 (md:col-6 + data-bs-validate)
 ```
 
 Mỗi thư mục `exNN/` gồm `index.html`, `css/style.css`, `js/script.js`, `images/`
 và `screenshots/` (khi có). Riêng `ex25/` không có `js/` vì toàn bộ JavaScript là
-Bootstrap bundle nạp từ CDN theo đúng yêu cầu đề bài. Tên tệp/thư mục viết thường, tiếng Anh, nối bằng dấu gạch ngang.
+Bootstrap bundle nạp từ CDN theo đúng yêu cầu đề bài; `ex26/` không có `images/` vì đề ghi
+"Không sử dụng ảnh ngoài" (favicon nhúng SVG data URI) và giữ `js/` cho phần kiểm tra biểu mẫu.
+Tên tệp/thư mục viết thường, tiếng Anh, nối bằng dấu gạch ngang.
 
 ## License
 
