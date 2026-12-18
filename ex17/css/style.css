@@ -296,3 +296,25 @@ body {
         display: none;
     }
 }
+
+@media (forced-colors: active) {
+    .field-input.is-ok {
+        border-color: Highlight;
+    }
+
+    .field-input.is-error {
+        border-color: Mark;
+    }
+
+    .field-msg.is-ok {
+        color: HighlightText;
+    }
+
+    .field-msg.is-error {
+        color: MarkText;
+    }
+
+    .submit-button {
+        border: 1px solid ButtonText;
+    }
+}
