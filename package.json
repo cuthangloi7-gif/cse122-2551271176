@@ -1,8 +1,10 @@
 {
   "name": "cse122-2551271176",
   "version": "1.0.0",
-  "description": "Bai tap mon CSE122 - Lap trinh tuong tac voi JavaScript",
+  "description": "CSE122 - Interactive JavaScript web programming exercises, semester 2551",
   "private": true,
+  "author": "Cù Thắng Lợi <cuthangloi7-gif@users.noreply.github.com>",
+  "license": "MIT",
   "scripts": {
     "start": "live-server",
     "serve": "python -m http.server 8000"
