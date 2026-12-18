@@ -29,6 +29,7 @@ Bài nổi bật:
 | ex14 | Trang chuyên đề 6 kỳ quan thiên nhiên Việt Nam (lưới CSS Grid + render thẻ từ mảng JS) |
 | ex15 | Máy tính bỏ túi (lưới keypad 4 cột + tính biểu thức an toàn bằng shunting-yard) |
 | ex16 | Ứng dụng danh sách việc cần làm — To-do List (mảng trạng thái + thêm/xoá/toggle DOM) |
+| ex17 | Kiểm tra dữ liệu biểu mẫu đăng ký (regex email, đối chiếu mật khẩu, viền xanh/đỏ) |
 | ex20 | Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter |
 | ex22 | Chuyển đổi giao diện Sáng/Tối với CSS Variables |
 
@@ -172,6 +173,53 @@ Bài này dùng tên tiếng Anh và giữ nguyên toàn bộ mã màu, kích th
 | `<button class="nut-xoa">` | `<button class="delete-btn">` |
 | `.chan-trang` | `.app-footer` / `.summary` |
 
+### Kết quả Bài 17 - Kiểm tra dữ liệu biểu mẫu bằng JavaScript (Form Validation)
+
+Biểu mẫu "Đăng ký tài khoản" có 4 trường, mỗi trường gắn một hàm kiểm tra riêng trong `js/script.js`
+(`checkFullName`, `checkEmail`, `checkPassword` và hàm đối chiếu xác nhận). Kết quả trả về là **chuỗi rỗng nếu hợp lệ**,
+hoặc đúng câu thông báo lỗi cần hiển thị, nên phần tô màu chỉ việc đọc kết quả đó:
+
+| Trường | Quy tắc | Ví dụ thông báo lỗi |
+|--------|---------|---------------------|
+| Họ và tên | không trống, tối thiểu 2 ký tự | `✗ Họ và tên phải có ít nhất 2 ký tự` |
+| Email | regex `/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/` | `✗ Email không hợp lệ (thiếu tên miền)` |
+| Mật khẩu | tối thiểu 6 ký tự | `✗ Mật khẩu phải có ít nhất 6 ký tự` |
+| Xác nhận mật khẩu | không trống và khớp chính xác ô Mật khẩu | `✗ Mật khẩu nhập lại không khớp` |
+
+Email được tách lỗi theo từng nguyên nhân (thiếu `@`, nhiều `@`, thiếu tên miền, tên miền thiếu dấu chấm)
+thay vì chỉ báo "sai định dạng" một cách mơ hồ.
+
+Phản hồi trực quan đúng mã màu đề bài: hợp lệ → viền `#16a34a`, chữ `✓ Hợp lệ` màu `#16a34a`;
+không hợp lệ → viền `#dc2626`, nền `#fef2f2`, dòng `✗ [lý do]` màu `#dc2626`.
+Kiểm tra chạy **cả khi gõ (`input` event) lẫn khi bấm Đăng ký**; ô chưa từng nhập sẽ không bị báo lỗi sớm,
+nhưng sau khi bấm gửi thì toàn bộ đều bị kiểm tra, con trỏ được `focus()` vào trường sai đầu tiên.
+Khi cả 4 trường hợp lệ, biểu mẫu hiển thị banner "Đăng ký thành công!" và tự `reset()` — **không dùng `alert()`**.
+Mỗi ô có `aria-describedby` trỏ tới dòng thông báo, dòng thông báo mang `role="status"` + `aria-live="polite"`
+và input được cập nhật `aria-invalid`, nên trình đọc màn hình cũng đọc được kết quả kiểm tra.
+
+![Kết quả Bài 17 - biểu mẫu trên desktop](ex17/screenshots/ex17-result.png)
+
+Responsive: khung biểu mẫu dùng `width: 100%` + `max-width: 560px` (không khóa cứng 560px),
+padding rút gọn ở 680px và cỡ chữ ô nhập tăng lên 16px ở 420px để tránh Safari zoom khi focus.
+Kèm `@media (prefers-color-scheme: dark)`, `prefers-reduced-motion` và `@media print`.
+
+![Kết quả Bài 17 - 480px (báo hợp lệ) và 360px (thông báo gửi thành công)](ex17/screenshots/ex17-responsive.png)
+
+#### Đối chiếu tên gọi với đề bài
+
+Đề mô tả selector bằng tiếng Việt (`.the-dk`, `.loi`, `.ok`, `.tb`), nhưng Quy tắc đặt tên của quy chuẩn nộp bài
+yêu cầu "không dùng tiếng Việt, kể cả không dấu". Bài này dùng tên tiếng Anh và giữ nguyên toàn bộ mã màu,
+kích thước mà đề quy định:
+
+| Tên trong đề | Tên dùng trong code |
+|--------------|---------------------|
+| `<form class="the-dk">` | `<form class="signup-card">` |
+| `input.ok` | `input.is-ok` |
+| `input.loi` | `input.is-error` |
+| `<div class="tb ok">` | `<p class="field-msg is-ok">` |
+| `<div class="tb loi">` | `<p class="field-msg is-error">` |
+| Nút `type="submit"` | `<button class="submit-button" type="submit">` |
+
 ## Cấu trúc repository
 
 ```
@@ -184,6 +232,7 @@ cse122-2551271176/
 ├── ex14/                 # 6 kỳ quan thiên nhiên Việt Nam (CSS Grid + JS render)
 ├── ex15/                 # Máy tính bỏ túi (CSS Grid keypad + shunting-yard)
 ├── ex16/                 # To-do List (mảng trạng thái + event delegation)
+├── ex17/                 # Kiểm tra dữ liệu biểu mẫu (regex email + đối chiếu mật khẩu)
 └── ex18/ ... ex24/       # Các bài 18-24
 ```
 
