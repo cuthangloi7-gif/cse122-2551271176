@@ -100,10 +100,6 @@
         color-scheme: dark;
     }
 
-    body.bg-1 {
-        background-color: var(--bs-bg-3);
-    }
-
     .card.club-card {
         --bs-card-bg: var(--bs-bg-2);
     }
