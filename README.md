@@ -32,6 +32,7 @@ Bài nổi bật:
 | ex17 | Kiểm tra dữ liệu biểu mẫu đăng ký (regex email, đối chiếu mật khẩu, viền xanh/đỏ) |
 | ex20 | Phòng thí nghiệm hiệu ứng ảnh CSS3 & SVG Filter |
 | ex22 | Chuyển đổi giao diện Sáng/Tối với CSS Variables |
+| ex25 | Trang du lịch CSE.TLU Travel dựng bằng Bootstrap 6 (navbar drawer + lưới 12 cột) |
 
 ## Installation (Cài đặt)
 
@@ -220,6 +221,58 @@ kích thước mà đề quy định:
 | `<div class="tb loi">` | `<p class="field-msg is-error">` |
 | Nút `type="submit"` | `<button class="submit-button" type="submit">` |
 
+### Kết quả Bài 25 - Trang du lịch với Navbar & Grid (Bootstrap 6)
+
+Trang chủ **CSE.TLU Travel** dựng hoàn toàn bằng Bootstrap **6.0.0-alpha.2** nạp qua CDN
+(`bootstrap.min.css` + `bootstrap.bundle.min.js` nạp dạng `<script type="module">`),
+`css/style.css` chỉ là lớp bổ sung nạp sau framework.
+
+Thanh điều hướng `<nav class="navbar lg:navbar-expand bg-primary" data-bs-theme="dark">`:
+
+- v6 bỏ `.navbar-dark`, thay bằng `data-bs-theme="dark"` — nền xanh dương, chữ trắng.
+- Menu là `<dialog class="drawer drawer-end" id="menu">` đóng/mở bằng
+  `button.btn-icon.navbar-toggler` với `data-bs-toggle="drawer"`; nút `.btn-close` mang
+  `data-bs-dismiss="drawer"` để đóng.
+- Dưới 1024px menu rút vào drawer trượt từ cạnh phải (đã kiểm chứng: toggler `display: flex`,
+  dialog nhận thuộc tính `open`, rộng 400px, cao hết màn hình).
+- Từ 1024px drawer tự trải ngang ngay trong navbar và toggler bị ẩn (`display: none`),
+  ba liên kết nằm phải ở cùng hàng với thương hiệu.
+
+Lưới 12 cột `.row.g-7` với ba cột `.md:col-4`: từ 768px chia 3 cột đều nhau
+(đo được 376px mỗi cột ở chiều rộng 1280px, `gap: 24px`), dưới 768px tự xếp chồng 1 cột.
+Mỗi thẻ `.card.h-100.shadow-sm` cao bằng nhau tuyệt đối (341px cả ba thẻ) nhờ `h-100`,
+và `.card-img-top { height: 180px; object-fit: cover; }` giữ ba ảnh cùng chiều cao dù tệp gốc
+có tỷ lệ khác nhau (800×534, 800×535, 800×514).
+
+![Kết quả Bài 25 - desktop 1280px](ex25/screenshots/ex25-result.png)
+
+![Kết quả Bài 25 - drawer đang mở ở 420px](ex25/screenshots/ex25-drawer.png)
+
+![Kết quả Bài 25 - mobile 420px, 3 thẻ xếp chồng](ex25/screenshots/ex25-responsive.png)
+
+`css/style.css` bổ sung: `transform` nâng thẻ khi hover/focus-within, `clamp()` cho chữ chân trang,
+`@media (max-width: 680px)` và `(max-width: 420px)` để thắt padding khối hero,
+`@media (hover: none)` tắt hiệu ứng nâng thẻ trên màn cảm ứng,
+`@media (prefers-color-scheme: dark)` tô lại khối trắng và chân trang (Bootstrap 6 tự đổi nền qua
+hàm `light-dark()`), `prefers-reduced-motion` và `@media print`.
+
+Về truy cập: `lang="vi"`, `aria-label` cho `<nav>`, `<dialog>` và hai nút, `aria-current="page"`
+cho mục đang chọn, `alt` mô tả nội dung cho cả ba ảnh kèm `width`/`height` để tránh nhảy layout,
+`<h2 class="visually-hidden">` làm tiêu đề vùng cho lưới thẻ, và `<noscript>` báo trước khi JavaScript tắt.
+
+#### Đối chiếu tên gọi với đề bài
+
+Đề bài viết các selector ở dạng rút gọn (bản PDF xuống dòng giữa tên lớp), mã nguồn dùng đúng
+tên lớp Bootstrap 6 đã kiểm chứng trong `bootstrap.min.css` / `bootstrap.bundle.min.js`:
+
+| Đề bài ghi | Mã nguồn dùng | Lý do |
+|------------|----------------|-------|
+| `toggle="drawer"` | `data-bs-toggle="drawer"` | Bootstrap 6 tìm bộ chọn `[data-bs-toggle="drawer"]`; viết tắt `toggle=` không mở được drawer |
+| `a.btn-outline.theme` + `primary.btn-sm...` | `a.btn.btn-outline.theme-primary.btn-sm.align-self-start` | v6 bỏ nút theo màu (`btn-outline-primary`); `.theme-primary` nạp lại biến `--bs-theme-*` nên chữ/viền ra đúng màu xanh dương |
+| `p.card-text.fg-3` | giữ nguyên `class="card-text fg-3"` | v6 không còn định nghĩa `.card-text`, màu chữ do `fg-3` đảm nhiệm |
+| `.bg-white.rounded-5.shadow-sm p-7 mb-7` | giữ nguyên | đúng thứ tự lớp đề yêu cầu |
+| `.navbar-toggler-icon` | giữ nguyên | v6 vẫn có `.navbar-toggler` và `.navbar-toggler-icon` |
+
 ## Cấu trúc repository
 
 ```
@@ -233,11 +286,13 @@ cse122-2551271176/
 ├── ex15/                 # Máy tính bỏ túi (CSS Grid keypad + shunting-yard)
 ├── ex16/                 # To-do List (mảng trạng thái + event delegation)
 ├── ex17/                 # Kiểm tra dữ liệu biểu mẫu (regex email + đối chiếu mật khẩu)
-└── ex18/ ... ex24/       # Các bài 18-24
+├── ex18/ ... ex24/       # Các bài 18-24
+└── ex25/                 # Trang du lịch Bootstrap 6 (navbar drawer + lưới 12 cột)
 ```
 
 Mỗi thư mục `exNN/` gồm `index.html`, `css/style.css`, `js/script.js`, `images/`
-và `screenshots/` (khi có). Tên tệp/thư mục viết thường, tiếng Anh, nối bằng dấu gạch ngang.
+và `screenshots/` (khi có). Riêng `ex25/` không có `js/` vì toàn bộ JavaScript là
+Bootstrap bundle nạp từ CDN theo đúng yêu cầu đề bài. Tên tệp/thư mục viết thường, tiếng Anh, nối bằng dấu gạch ngang.
 
 ## License
 
