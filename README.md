@@ -34,6 +34,7 @@ Bài nổi bật:
 | ex22 | Chuyển đổi giao diện Sáng/Tối với CSS Variables |
 | ex25 | Trang du lịch CSE.TLU Travel dựng bằng Bootstrap 6 (navbar drawer + lưới 12 cột) |
 | ex26 | Form đăng ký CLB Lập trình Web bằng Bootstrap 6 (`md:col-6` + `data-bs-validate` + JS `checkValidity`) |
+| ex27 | Trang sản phẩm du lịch Bootstrap 6 (lưới Card `sm:col-6 lg:col-4` + Dialog `<dialog>` + Accordion `details[name]`) |
 
 ## Installation (Cài đặt)
 
@@ -358,6 +359,89 @@ nhưng đo lại thấy `bg-3` = `oklch(0.312)` làm trang *sáng hơn* thẻ, �
 | `<div class="card-header ...">` | `<h1 class="card-header ...">` | trang cần một heading; đã đo `getComputedStyle` nên đổi thẻ không làm đổi nền/chữ/kích thước |
 | `<script src="js/script.js">` | `<script src="js/script.js" defer>` | nạp trước `</body>` theo đề; thêm `defer` để script chạy sau khi DOM có sẵn mà không chặn hiển thị |
 
+### Kết quả Bài 27 - Trang sản phẩm du lịch với Card, Modal & Accordion (Bootstrap 6)
+
+Trang dựng bằng Bootstrap **6.0.0-alpha.2** nạp CDN, JavaScript nạp dạng module
+(`<script type="module" src=".../bootstrap.bundle.min.js">` đặt trước `</body>`), toàn bộ
+`<dialog>` và Accordion dùng thẻ gốc của trình duyệt nên không có `js/script.js` — cấu trúc nộp bài
+của Bài 27 chỉ gồm `index.html`, `css/style.css`, `images/`. Đo trong trang: biến toàn cục `bootstrap`
+**không tồn tại** (`typeof window.bootstrap === "undefined"`), đúng như đề cảnh báo v6 đã bỏ.
+
+Nền trang `<body class="bg-1 py-7">` đo được `oklch(0.975994 0.00124681 245)`, nội dung trong
+`<main class="container">` rộng **1200px** ở 1280px (trái/phải 40px), trang cao 795px desktop /
+1144px ở 700px / 1452px ở 420px. Tiêu đề `<h1>` + hai `<h2>` đều mang `.text-center.fg-danger`
+chữ `oklch(0.504 0.1848 20)`; cỡ chữ do `clamp()` của v6 nên tự co: **40px → 37.125px → 32px**
+tương ứng 1280/700/420px.
+
+Lưới thẻ `<div class="row g-7">` đo `gap: 24px` (= 1.5rem, đúng thang khoảng cách v6 `7 = 1.5rem`).
+Cột dùng `sm:col-6 lg:col-4` nên số cột đổi theo chiều rộng — đã đo toạ độ `left` của ba cột:
+
+| Chiều rộng | Cột đang hiển thị | `left` ba cột | Bề rộng cột | Ảnh | Nút "Chi tiết" |
+|-----------|-------------------|---------------|-------------|-----|----------------|
+| 1280px | `lg:col-4` | 52 / 452 / 852 | 376px | 374×175 | 334px |
+| 700px | `sm:col-6` | 85 / 355 / 85 | 246px | 244×175 | 204px |
+| 420px | `col-12` | 12 / 12 / 12 | 381px | 379×175 | 347px |
+
+Ở 1280px cả ba thẻ có `bottom` bằng nhau nhờ `.card.h-100.shadow-sm` + `.card-body` là cột Flexbox
+của v6 và `mt-auto` đẩy nút xuống đáy. Ảnh `.card-img-top` cao **175px** với `object-fit: cover`
+(viết trong `css/style.css`, kèm `width: 100%` để ảnh không tràn khỏi cột), `transform: scale(1.04)`
+khi hover/focus-within và `.card { overflow: hidden }` để góc bo không bị vỡ. Nút
+`.btn-solid.theme-danger` đo nền `oklch(0.6 0.22 20)` với chữ trắng `rgb(255,255,255)`.
+
+Accordion `div.accordion.theme-primary#ac.mt-7.shadow-sm` gồm hai `details.accordion-item[name="ac"]`
+— tính độc quyền do thuộc tính `name` của HTML đảm nhiệm, không cần JavaScript. Đo lần lượt:
+`[open, !open]` → bấm mục 2 được `[!open, open]` → bấm lại mục 1 được `[open, !open]`. Mục đang mở
+có nền header `oklch(0.919995 0.0480398 240)` chữ `oklch(0.504 0.2016 240)` (bộ token `--bs-theme-*`
+của `.theme-primary`), icon `svg.accordion-icon` 16×16 quay `matrix(-1, 0, 0, -1, 0, 0)` = rotate(180deg),
+cao khối 114px khi mở và 58px khi đóng (138px/58px ở 420px).
+
+Hộp thoại `<dialog class="dialog" id="md">` mở bằng `data-bs-toggle="dialog" data-bs-target="#md"`:
+đo `dialog.matches(":modal") === true`, kích thước **500×235** giữa màn hình, nền mờ + blur phủ toàn
+trang (xem ảnh), tiêu điểm tự nhảy vào `.btn-close` và `Esc` đóng vì Bootstrap nghe sự kiện `cancel`
+gốc của `<dialog>` (`EVENT_CANCEL = "cancel.bs.dialog"`, `_cancelHandler` gọi `hide()`). Nội dung đổi
+theo đúng nút bấm — `show.bs.dialog` đọc `event.relatedTarget` rồi gán `data-title`/`data-info` vào
+`#mdTitle`/`#mdBody`: bấm nút 2 in "Đồng bằng sông Cửu Long" + mô tả tour 2 ngày 1 đêm, bấm nút 3 in
+"Động Phong Nha". Nút "Đóng" ở `.dialog-footer` (`data-bs-dismiss="dialog"`) và `.btn-close` đều đóng
+được hộp thoại (`open: false`, `display: none`). Ghi nội dung bằng `textContent` nên không có đường
+chèn HTML. Toàn bộ vòng kiểm tra chạy với **0 lỗi console**.
+
+![Kết quả Bài 27 - desktop 1280px, lưới 3 cột và accordion](ex27/screenshots/ex27-desktop.png)
+
+![Kết quả Bài 27 - Dialog mở từ nút "Chi tiết" thẻ Đồng bằng sông Cửu Long](ex27/screenshots/ex27-dialog.png)
+
+![Kết quả Bài 27 - Accordion độc quyền: bấm mục 2 thì mục 1 tự đóng](ex27/screenshots/ex27-accordion.png)
+
+![Kết quả Bài 27 - mobile 420px, lưới về một cột](ex27/screenshots/ex27-mobile.png)
+
+`css/style.css` bổ sung: `--tour-ease` + `color-scheme: light dark` ở `:root`, cân đối khoảng cách
+cho ba heading, typography `.card-title`/`.card-text` (v6 không còn định nghĩa hai lớp này),
+`align-self: stretch` cho nút trong `.card-body`, `@media (max-width: 575.98px)` giảm `py-7` về
+`var(--bs-spacer-5)` và card spacer về 16px, `(prefers-reduced-motion: reduce)` tắt hiệu ứng ảnh,
+`(prefers-color-scheme: dark)` và `@media print`. Ảnh 420px chụp trong `<iframe width="420">` rồi cắt
+lại vì Edge headless kẹp viewport tối thiểu 504px (lý do ghi ở phần Bài 25).
+
+Khối `prefers-color-scheme: dark` đo bằng `msedge --force-dark-mode` (bật đúng media query, không phải
+ép `color-scheme`): nền trang `bg-1` = `oklch(0.18)`, trong khi `.card`, `#ac` và `#md` được đẩy lên
+`var(--bs-bg-2)` = `oklch(0.216)` — nội dung luôn sáng hơn nền một bậc như bản sáng; nếu không đặt,
+`--bs-card-bg`/`--bs-dialog-bg` mặc định lấy `--bs-bg-body` = `oklch(0.144)` sẽ làm thẻ **tối hơn** nền.
+Header accordion khi mở trong nền tối đo `oklch(0.216 0.0864 240)`, chữ `fg-danger` đổi sang
+`oklch(0.679999 0.17601 20)` cho đủ tương phản.
+
+#### Đối chiếu tên gọi với đề bài
+
+| Đề bài ghi | Mã nguồn dùng | Lý do |
+|------------|----------------|-------|
+| `images/2-son-doong.jpg`, `images/5-mekong.jpg`, `images/6-phong-nha.jpg` | giữ nguyên tên đề | ảnh chụp từ bộ ảnh bài 23 (`2-hang-son-doong.jpg`, `5-dong-bang-song-cuu-long.jpg`, `6-phong-nha.jpg`) được đổi sang đúng tên đề ấn định; đã là tiếng Anh, chữ thường, nối gạch ngang |
+| `p.card-text.fg-3` | giữ nguyên + khai báo `.card-text` trong `style.css` | `.card-text` xuất hiện **0 lần** trong `bootstrap.min.css` 6.0.0-alpha.2; lớp vẫn ghi theo đề, phần chữ mờ do `.fg-3` đảm nhiệm |
+| `h5.card-title` | giữ nguyên + khai báo `.card-title` trong `style.css` | `.card-title` cũng 0 lần trong v6 (chỉ còn `.card-subtitle`); v6 không đặt font-weight cho heading nên tự thêm `--bs-font-weight-semibold` |
+| `col-sm-6 col-lg-4` | `class="sm:col-6 lg:col-4"` | v6 đặt breakpoint *trước* tiện ích; đã đếm `sm\:col-6`, `lg\:col-4` có trong CSS và breakpoint là `@media (width>=576px)` / `(width>=1024px)` — khớp "2 cột từ sm, 3 cột từ lg" |
+| `.modal` / `data-bs-toggle="modal"` | `<dialog class="dialog" id="md">` + `data-bs-toggle="dialog"` | v6 bỏ `.modal`; component thay thế là Dialog dựng trên thẻ `<dialog>` gốc |
+| Accordion `.collapse` + JS | `details.accordion-item[name="ac"]` | v6 dựng Accordion trên `<details>`; `name` tạo nhóm độc quyền nên không cần JavaScript |
+| `button.btn-solid.theme-danger.mt-auto.w-100` | giữ nguyên, thêm `.card-body>button.btn-solid { align-self: stretch }` | v6 có `.card-body>[class*=btn-] { align-self: start }`; đo lại nút rộng 334/204/347px đúng bằng phần content của card-body |
+| `show.bs.dialog` + `event.relatedTarget` | giữ nguyên | đã kiểm trong `bootstrap.bundle.min.js`: `eventName("show")` ghép từ `EVENT_KEY = ".bs.dialog"` và `_show(e)`/`toggle(t)` truyền chính xác nút vừa bấm nên `relatedTarget` là nút "Chi tiết" |
+| `<script type="module">` inline | đặt cuối `</body>`, không tạo `js/script.js` | đề yêu cầu nạp JS dạng module và cấu trúc nộp bài Bài 27 chỉ liệt kê `index.html`, `css/style.css`, `images/`; module đã defer sẵn nên không cần thêm `defer` |
+| "tiêu đề `.text-center.fg-danger`" | thêm `<h1 class="tour-title text-center fg-danger">` | đề chỉ nêu h2 "Danh lam thắng cảnh"; trang cần một heading đứng đầu để đúng thứ tự heading, h2/h5 giữ nguyên theo đề |
+
 ## Cấu trúc repository
 
 ```
@@ -373,13 +457,16 @@ cse122-2551271176/
 ├── ex17/                 # Kiểm tra dữ liệu biểu mẫu (regex email + đối chiếu mật khẩu)
 ├── ex18/ ... ex24/       # Các bài 18-24
 ├── ex25/                 # Trang du lịch Bootstrap 6 (navbar drawer + lưới 12 cột)
-└── ex26/                 # Form đăng ký CLB Bootstrap 6 (md:col-6 + data-bs-validate)
+├── ex26/                 # Form đăng ký CLB Bootstrap 6 (md:col-6 + data-bs-validate)
+└── ex27/                 # Trang sản phẩm du lịch Bootstrap 6 (Card + Dialog + Accordion)
 ```
 
 Mỗi thư mục `exNN/` gồm `index.html`, `css/style.css`, `js/script.js`, `images/`
 và `screenshots/` (khi có). Riêng `ex25/` không có `js/` vì toàn bộ JavaScript là
 Bootstrap bundle nạp từ CDN theo đúng yêu cầu đề bài; `ex26/` không có `images/` vì đề ghi
 "Không sử dụng ảnh ngoài" (favicon nhúng SVG data URI) và giữ `js/` cho phần kiểm tra biểu mẫu.
+`ex27/` không có `js/` vì đề ấn định `<script type="module">` đặt trong trang và cấu trúc nộp bài
+chỉ liệt kê `index.html`, `css/style.css`, `images/`.
 Tên tệp/thư mục viết thường, tiếng Anh, nối bằng dấu gạch ngang.
 
 ## License
