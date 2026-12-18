@@ -1,0 +1,135 @@
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+:root {
+    --card-lift: -4px;
+    --card-ease: 180ms ease-out;
+}
+
+main img {
+    width: 100%;
+    max-width: 100%;
+}
+
+.card {
+    transition: transform var(--card-ease), box-shadow var(--card-ease);
+}
+
+.card:hover,
+.card:focus-within {
+    transform: translateY(var(--card-lift));
+}
+
+.nav-link {
+    transition: color var(--card-ease);
+}
+
+.btn {
+    transition: transform var(--card-ease), background-color var(--card-ease);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+footer p {
+    font-size: clamp(0.78rem, 0.72rem + 0.28vw, 0.92rem);
+    text-wrap: balance;
+}
+
+@media (hover: none) {
+
+    .card:hover,
+    .card:focus-within,
+    .btn:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 680px) {
+    .bg-white.rounded-5 {
+        padding: var(--bs-spacer-5);
+    }
+
+    .drawer {
+        --bs-drawer-inset: var(--bs-spacer-3);
+    }
+}
+
+@media (max-width: 420px) {
+    .bg-white.rounded-5 {
+        padding: var(--bs-spacer-4);
+        border-radius: var(--bs-radius-5);
+    }
+
+    .container.py-7 {
+        padding-block: var(--bs-spacer-5);
+    }
+
+    footer {
+        padding-block: var(--bs-spacer-4);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+
+    .bg-white.rounded-5 {
+        background-color: var(--bs-bg-2);
+    }
+
+    .card {
+        --bs-card-bg: var(--bs-bg-2);
+    }
+
+    footer.bg-black {
+        background-color: var(--bs-gray-975);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .card:hover,
+    .card:focus-within,
+    .btn:hover {
+        transform: none;
+    }
+}
+
+@media print {
+
+    .navbar,
+    .drawer,
+    noscript {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff;
+    }
+
+    .card,
+    .bg-white.rounded-5 {
+        box-shadow: none;
+        border: 1px solid #d0d5dd;
+        break-inside: avoid;
+    }
+
+    footer.bg-black {
+        background-color: #ffffff;
+        color: #101828;
+    }
+}
