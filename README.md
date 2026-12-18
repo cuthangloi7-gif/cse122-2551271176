@@ -242,7 +242,7 @@ Thanh điều hướng `<nav class="navbar lg:navbar-expand bg-primary" data-bs-
 Lưới 12 cột `.row.g-7` với ba cột `.md:col-4`: từ 768px chia 3 cột đều nhau
 (đo được 376px mỗi cột ở chiều rộng 1280px, `gap: 24px`); dưới 768px xếp chồng 1 cột
 (mỗi cột 396px ở chiều rộng 420px). Ở desktop ba thẻ `.card.h-100.shadow-sm` cao bằng nhau tuyệt đối
-(341px cả ba thẻ) nhờ `h-100`; ở 420px mỗi thẻ nằm một hàng nên chiều cao khác nhau theo nội dung
+(342px cả ba thẻ) nhờ `h-100`; ở 420px mỗi thẻ nằm một hàng nên chiều cao khác nhau theo nội dung
 (đo được 342/342/318px). `.card-img-top { height: 180px; object-fit: cover; }` giữ ba ảnh cùng chiều
 cao dù tệp gốc có tỷ lệ khác nhau (800×534, 800×535, 800×514) — ảnh vẫn đúng 180px ở cả hai bản đo.
 
@@ -303,10 +303,10 @@ nằm trong `@media (width>=768px)`): `gap: 16px`, mỗi ô **327px** và hai ô
 
 Ô kỹ năng dùng `.col-12.form-group` + `.d-flex.flex-wrap.gap-7`; `.radio` đặt thẳng trên
 `<input>` không có lớp bọc, nhờ quy tắc `.form-field:has(>.check,>.radio) { grid-template-columns: auto 1fr }`
-của v6 (đo được `20px 403px`) nên nhãn nằm ngay cạnh ô tròn. Nhãn của radio/checkbox **không** mang
+của v6 (đo được `20px 642px` cho hàng checkbox ở 1280px, `20px 342px` ở 420px) nên nhãn nằm ngay cạnh ô tròn. Nhãn của radio/checkbox **không** mang
 `.form-label` vì `.form-label { grid-column: 1/-1 }` sẽ kéo nhãn xuống dòng riêng.
-`gap-7` = 24px ở desktop (ba lựa chọn cùng `top: 300px`), `@media (max-width: 680px)` thắt về 16px
-để cả ba vẫn xếp trong một hàng ở bản 420px (369px nội dung trong ô 370px).
+`gap-7` = 24px ở desktop (ba lựa chọn cùng `top: 294px`, rộng 129/98/110px), `@media (max-width: 680px)` thắt về 16px
+để cả ba vẫn xếp trong một hàng ở bản 420px (cùng `top: 440px`, 369px nội dung trong ô 370px).
 
 Kiểm tra dữ liệu theo cơ chế mới của v6 — `data-bs-validate` + `:user-invalid`, không có
 `.was-validated`; form thêm `novalidate` để `submit` kịp bắn và `checkValidity()` trong script thật sự chạy:
@@ -340,6 +340,11 @@ cho tiêu đề và thông báo, `@media (hover: none)`, `(max-width: 680px)`, `
 `(prefers-color-scheme: dark)`, `(prefers-reduced-motion: reduce)` và `@media print` (ẩn nút, bỏ bóng,
 mỗi `.form-field` không bị cắt đôi khi in). Ảnh 420px chụp trong `<iframe width="420">` rồi cắt lại,
 lý do ghi ở phần Bài 25.
+
+Riêng khối `prefers-color-scheme: dark` chỉ đặt `--bs-card-bg: var(--bs-bg-2)` cho thẻ: đo bằng
+`color-scheme: dark` trên `<html>` thì trang giữ `bg-1` = `oklch(0.18)` và thẻ lên `oklch(0.216)` —
+thẻ sáng hơn nền đúng thứ tự như bản sáng. Trước đó từng thêm `body.bg-1 { background-color: var(--bs-bg-3) }`
+nhưng đo lại thấy `bg-3` = `oklch(0.312)` làm trang *sáng hơn* thẻ, đảo ngược bậc nền nên đã bỏ.
 
 #### Đối chiếu tên gọi với đề bài
 
