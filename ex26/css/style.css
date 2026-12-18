@@ -1,0 +1,148 @@
+:root {
+    --club-ease: 180ms ease-out;
+}
+
+.card.club-card {
+    width: 100%;
+    max-width: 720px;
+}
+
+.card.club-card .card-header {
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+}
+
+.card.club-card .form-field:has(.radio) > label,
+.card.club-card .form-field:has(.check) > label {
+    cursor: pointer;
+    transition: color var(--club-ease);
+}
+
+.card.club-card .form-field:has(.radio) > label:hover,
+.card.club-card .form-field:has(.check) > label:hover {
+    color: var(--bs-success-fg-emphasis);
+}
+
+.btn-solid {
+    transition: transform var(--club-ease), background-color var(--club-ease), border-color var(--club-ease);
+}
+
+.btn-solid:hover {
+    transform: translateY(-1px);
+}
+
+#ketQua {
+    font-weight: 500;
+    text-wrap: balance;
+}
+
+#ketQua:not(.d-none) {
+    animation: club-reveal 220ms var(--club-ease) both;
+}
+
+@keyframes club-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (hover: none) {
+    .btn-solid:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 680px) {
+    body.py-7 {
+        padding-block: var(--bs-spacer-5);
+    }
+
+    .card.club-card .card-body.p-7 {
+        padding: var(--bs-spacer-5);
+    }
+
+    .card.club-card .gap-7 {
+        gap: var(--bs-spacer-5);
+    }
+}
+
+@media (max-width: 420px) {
+    body.py-7 {
+        padding-block: var(--bs-spacer-4);
+    }
+
+    .card.club-card .card-body.p-7 {
+        padding: var(--bs-spacer-4);
+    }
+
+    .card.club-card .col-12.text-end {
+        text-align: start;
+    }
+
+    .card.club-card .col-12.text-end .btn-solid {
+        width: 100%;
+        margin-inline: 0;
+    }
+
+    .card.club-card .col-12.text-end .btn-solid+.btn-solid {
+        margin-block-start: var(--bs-spacer-3);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+    }
+
+    body.bg-1 {
+        background-color: var(--bs-bg-3);
+    }
+
+    .card.club-card {
+        --bs-card-bg: var(--bs-bg-2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .btn-solid:hover {
+        transform: none;
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        padding-block: 0;
+    }
+
+    .card.club-card {
+        box-shadow: none;
+        border: 1px solid #d0d5dd;
+        max-width: none;
+    }
+
+    .card.club-card .col-12.text-end,
+    noscript {
+        display: none !important;
+    }
+
+    .card.club-card .form-field {
+        break-inside: avoid;
+    }
+}
