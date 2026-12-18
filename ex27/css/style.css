@@ -99,6 +99,15 @@ h1.tour-title {
         transition: none;
     }
 
+    /* v6 chuyển cảnh dialog/accordion bằng token thời lượng nên tắt tại nguồn */
+    #md {
+        --bs-dialog-transition-duration: 0s;
+    }
+
+    #ac .accordion-item {
+        --bs-accordion-panel-transition-duration: 0s;
+    }
+
     .card:hover .card-img-top,
     .card:focus-within .card-img-top {
         transform: none;
