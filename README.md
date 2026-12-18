@@ -259,6 +259,8 @@ hàm `light-dark()`), `prefers-reduced-motion` và `@media print`.
 Về truy cập: `lang="vi"`, `aria-label` cho `<nav>`, `<dialog>` và hai nút, `aria-current="page"`
 cho mục đang chọn, `alt` mô tả nội dung cho cả ba ảnh kèm `width`/`height` để tránh nhảy layout,
 `<h2 class="visually-hidden">` làm tiêu đề vùng cho lưới thẻ, và `<noscript>` báo trước khi JavaScript tắt.
+Tiêu đề drawer viết bằng `<div class="drawer-title h2">` thay cho `<h2>` — đã đo `getComputedStyle`
+nên biết hai cách cho ra đúng 28px/500/42px, nhờ vậy không có heading nào đứng trước `<h1>` của trang.
 
 #### Đối chiếu tên gọi với đề bài
 
@@ -272,6 +274,7 @@ tên lớp Bootstrap 6 đã kiểm chứng trong `bootstrap.min.css` / `bootstra
 | `p.card-text.fg-3` | giữ nguyên `class="card-text fg-3"` | v6 không còn định nghĩa `.card-text`, màu chữ do `fg-3` đảm nhiệm |
 | `.bg-white.rounded-5.shadow-sm p-7 mb-7` | giữ nguyên | đúng thứ tự lớp đề yêu cầu |
 | `.navbar-toggler-icon` | giữ nguyên | v6 vẫn có `.navbar-toggler` và `.navbar-toggler-icon` |
+| `images/1-vinh-ha-long.jpg`, `images/3-thac-ban-gioc.jpg`, `images/4-fansipan.jpg` | giữ nguyên | phần "Tài nguyên hình ảnh" của đề liệt kê đúng ba tên tệp này; quy tắc "không dùng tiếng Việt, kể cả không dấu" áp dụng cho tên lớp/id/tệp do người học tự đặt, còn ở đây tên tệp do đề ấn định và đường dẫn nạp ảnh phải khớp |
 
 ## Cấu trúc repository
 
