@@ -233,16 +233,20 @@ Thanh điều hướng `<nav class="navbar lg:navbar-expand bg-primary" data-bs-
 - Menu là `<dialog class="drawer drawer-end" id="menu">` đóng/mở bằng
   `button.btn-icon.navbar-toggler` với `data-bs-toggle="drawer"`; nút `.btn-close` mang
   `data-bs-dismiss="drawer"` để đóng.
-- Dưới 1024px menu rút vào drawer trượt từ cạnh phải (đã kiểm chứng: toggler `display: flex`,
-  dialog nhận thuộc tính `open`, rộng 400px, cao hết màn hình).
+- Dưới 1024px menu rút vào drawer trượt từ cạnh phải (đo ở chiều rộng 420px: toggler `display: flex`
+  38×38px, dialog nhận thuộc tính `open`, rộng 400px, cao 1384px, inset 8px nên mép phải cách 8px).
 - Từ 1024px drawer tự trải ngang ngay trong navbar và toggler bị ẩn (`display: none`),
   ba liên kết nằm phải ở cùng hàng với thương hiệu.
 
 Lưới 12 cột `.row.g-7` với ba cột `.md:col-4`: từ 768px chia 3 cột đều nhau
-(đo được 376px mỗi cột ở chiều rộng 1280px, `gap: 24px`), dưới 768px tự xếp chồng 1 cột.
-Mỗi thẻ `.card.h-100.shadow-sm` cao bằng nhau tuyệt đối (341px cả ba thẻ) nhờ `h-100`,
-và `.card-img-top { height: 180px; object-fit: cover; }` giữ ba ảnh cùng chiều cao dù tệp gốc
-có tỷ lệ khác nhau (800×534, 800×535, 800×514).
+(đo được 376px mỗi cột ở chiều rộng 1280px, `gap: 24px`); dưới 768px xếp chồng 1 cột
+(mỗi cột 396px ở chiều rộng 420px). Ở desktop ba thẻ `.card.h-100.shadow-sm` cao bằng nhau tuyệt đối
+(341px cả ba thẻ) nhờ `h-100`; ở 420px mỗi thẻ nằm một hàng nên chiều cao khác nhau theo nội dung
+(đo được 342/342/318px). `.card-img-top { height: 180px; object-fit: cover; }` giữ ba ảnh cùng chiều
+cao dù tệp gốc có tỷ lệ khác nhau (800×534, 800×535, 800×514) — ảnh vẫn đúng 180px ở cả hai bản đo.
+
+Ảnh 420px chụp bằng Edge headless trong `<iframe width="420">` rồi cắt lại: Edge giữ chiều rộng cửa
+sổ tối thiểu 504px nên `--window-size=420` chỉ cắt khung nhìn chứ không đổi bề rộng layout.
 
 ![Kết quả Bài 25 - desktop 1280px](ex25/screenshots/ex25-result.png)
 
