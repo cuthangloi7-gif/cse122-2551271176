@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bài 17 - Kiểm tra dữ liệu biểu mẫu bằng JavaScript (Form Validation): kiểm tra họ tên, email bằng regex, mật khẩu tối thiểu 6 ký tự và đối chiếu xác nhận mật khẩu, phản hồi viền xanh/đỏ ngay khi gõ.">
+    <meta name="author" content="Cù Thắng Lợi">
+    <meta name="theme-color" content="#c2410c">
+    <title>Bài 17 - Kiểm tra dữ liệu biểu mẫu đăng ký</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="page">
+        <section class="form-area" aria-label="Biểu mẫu đăng ký tài khoản">
+            <form class="signup-card" id="signup-form" novalidate autocomplete="on">
+                <header class="card-header">
+                    <h1 class="card-title">Đăng ký tài khoản</h1>
+                    <p class="card-tagline">Dữ liệu được kiểm tra bằng JavaScript trước khi gửi.</p>
+                </header>
+
+                <noscript>
+                    <p class="no-script">Ứng dụng cần bật JavaScript để kiểm tra dữ liệu. Biểu mẫu vẫn gửi được về máy chủ.</p>
+                </noscript>
+
+                <div class="field">
+                    <label class="field-label" for="full-name">Họ và tên</label>
+                    <input class="field-input" type="text" id="full-name" name="full-name"
+                        placeholder="Nguyễn Văn An" autocomplete="name" maxlength="80"
+                        aria-describedby="full-name-msg">
+                    <p class="field-msg" id="full-name-msg" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="email">Email</label>
+                    <input class="field-input" type="email" id="email" name="email"
+                        placeholder="an.nv@tlu.edu.vn" autocomplete="email" maxlength="120"
+                        aria-describedby="email-msg">
+                    <p class="field-msg" id="email-msg" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="password">Mật khẩu</label>
+                    <input class="field-input" type="password" id="password" name="password"
+                        placeholder="Ít nhất 6 ký tự" autocomplete="new-password" maxlength="64"
+                        aria-describedby="password-msg">
+                    <p class="field-msg" id="password-msg" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="confirm-password">Xác nhận mật khẩu</label>
+                    <input class="field-input" type="password" id="confirm-password" name="confirm-password"
+                        placeholder="Gõ lại mật khẩu" autocomplete="new-password" maxlength="64"
+                        aria-describedby="confirm-password-msg">
+                    <p class="field-msg" id="confirm-password-msg" role="status" aria-live="polite"></p>
+                </div>
+
+                <button class="submit-button" type="submit" id="submit-button">Đăng ký</button>
+
+                <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+            </form>
+        </section>
+
+        <p class="page-note">Mỗi ô được kiểm tra ngay khi bạn gõ và kiểm tra lại toàn bộ khi bấm <strong>Đăng ký</strong>; biểu mẫu chỉ gửi đi khi cả bốn trường đều hợp lệ.</p>
+    </main>
+
+    <footer class="site-footer">CSE122 &middot; Bài 17 &middot; Cù Thắng Lợi &middot; MSSV 2551271176</footer>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
