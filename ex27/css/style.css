@@ -1,0 +1,116 @@
+/* Bài 27 - Trang sản phẩm du lịch với Card, Modal (Dialog) & Accordion
+   Bootstrap 6.0.0-alpha.2 */
+
+:root {
+    --tour-ease: cubic-bezier(.22, 1, .36, 1);
+    color-scheme: light dark;
+}
+
+.tour-title {
+    margin-block: 0;
+    line-height: 1.2;
+}
+
+h1.tour-title {
+    margin-block-end: var(--bs-spacer-5);
+}
+
+#ds-title {
+    margin-block-end: var(--bs-spacer-7);
+}
+
+#faq-title {
+    margin-block-start: var(--bs-spacer-12);
+}
+
+/* Ảnh thẻ du lịch: cao cố định 175px, cắt khung thay vì bóp méo */
+.card-img-top {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    transition: transform 400ms var(--tour-ease);
+}
+
+/* .card-title/.card-text không còn được định nghĩa ở v6 nên tự cân typography */
+.card-title {
+    font-size: var(--bs-font-size-md);
+    font-weight: var(--bs-font-weight-semibold);
+    line-height: 1.3;
+}
+
+.card-text {
+    font-size: var(--bs-font-size-sm);
+    line-height: 1.5;
+}
+
+.card {
+    overflow: hidden;
+}
+
+.card:hover .card-img-top,
+.card:focus-within .card-img-top {
+    transform: scale(1.04);
+}
+
+/* Nút "Chi tiết" chiếm hết chiều ngang card (v6 đặt align-self:start cho btn trong card-body) */
+.card-body>button.btn-solid {
+    align-self: stretch;
+}
+
+.accordion-header {
+    font-weight: var(--bs-font-weight-medium);
+}
+
+.dialog-body {
+    line-height: 1.6;
+}
+
+/* Nền tối: card, accordion và dialog nâng lên một bậc so với nền trang .bg-1 */
+@media (prefers-color-scheme: dark) {
+    .card {
+        --bs-card-bg: var(--bs-bg-2);
+    }
+
+    .accordion-item {
+        --bs-accordion-bg: var(--bs-bg-2);
+        --bs-accordion-btn-bg: var(--bs-bg-2);
+    }
+
+    #md {
+        --bs-dialog-bg: var(--bs-bg-2);
+    }
+}
+
+@media (max-width: 575.98px) {
+    body.py-7 {
+        padding-block: var(--bs-spacer-5);
+    }
+
+    .card {
+        --bs-card-spacer-y: var(--bs-spacer-5);
+        --bs-card-spacer-x: var(--bs-spacer-5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-img-top,
+    .accordion-icon {
+        transition: none;
+    }
+
+    .card:hover .card-img-top,
+    .card:focus-within .card-img-top {
+        transform: none;
+    }
+}
+
+@media print {
+    .dialog[open] {
+        display: none;
+    }
+
+    .card {
+        break-inside: avoid;
+    }
+}
