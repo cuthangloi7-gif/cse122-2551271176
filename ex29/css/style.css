@@ -1,0 +1,16 @@
+body {
+  min-height: 100vh;
+}
+
+.card {
+  border-radius: 0.75rem;
+}
+
+.badge {
+  border-radius: 9999px;
+}
+
+.table th,
+.table td {
+  white-space: nowrap;
+}
