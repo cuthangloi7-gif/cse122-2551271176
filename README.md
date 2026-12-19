@@ -35,6 +35,7 @@ Bài nổi bật:
 | ex25 | Trang du lịch CSE.TLU Travel dựng bằng Bootstrap 6 (navbar drawer + lưới 12 cột) |
 | ex26 | Form đăng ký CLB Lập trình Web bằng Bootstrap 6 (`md:col-6` + `data-bs-validate` + JS `checkValidity`) |
 | ex27 | Trang sản phẩm du lịch Bootstrap 6 (lưới Card `sm:col-6 lg:col-4` + Dialog `<dialog>` + Accordion `details[name]`) |
+| ex28 | Trình chiếu ảnh Bootstrap 6 (Carousel scroll-snap `carousel-overlay` + `nav-pills` chuyển Tab, không viết thêm JS) |
 
 ## Installation (Cài đặt)
 
@@ -442,6 +443,109 @@ Header accordion khi mở trong nền tối đo `oklch(0.216 0.0864 240)`, chữ
 | `<script type="module">` inline | đặt cuối `</body>`, không tạo `js/script.js` | đề yêu cầu nạp JS dạng module và cấu trúc nộp bài Bài 27 chỉ liệt kê `index.html`, `css/style.css`, `images/`; module đã defer sẵn nên không cần thêm `defer` |
 | "tiêu đề `.text-center.fg-danger`" | thêm `<h1 class="tour-title text-center fg-danger">` | đề chỉ nêu h2 "Danh lam thắng cảnh"; trang cần một heading đứng đầu để đúng thứ tự heading, h2/h5 giữ nguyên theo đề |
 
+### Kết quả Bài 28 - Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
+
+Trang dựng bằng Bootstrap **6.0.0-alpha.2** nạp CDN, JavaScript nạp dạng module
+(`<script type="module" src=".../bootstrap.bundle.min.js">` đặt trước `</body>`, module đã defer sẵn nên
+không cần thêm `defer`). Bài này **không có tệp JS riêng**: Carousel và Tab đều chạy bằng Data API của
+bundle, cấu trúc nộp bài chỉ gồm `index.html`, `css/style.css`, `images/`. Đo trong trang: biến toàn cục
+`bootstrap` không tồn tại (`typeof window.bootstrap === "undefined"`), và `#trinh` không cần
+`data-bs-ride` vì v6 tự khởi tạo carousel từ thuộc tính `data-bs-autoplay`.
+
+Nền trang `<body class="bg-1 py-7">` đo `oklch(0.975994 0.00124681 245)`; nội dung nằm trong
+`<main class="container tour-wrap">` với `.tour-wrap { max-width: 900px }` viết ở `css/style.css` nên khối
+nội dung rộng đúng **900px** (trái/phải 190px ở 1280px). Chiều cao trang **656px / 565px / 490px** ở
+1280/700/420px và không có tràn ngang (`documentElement.scrollWidth - clientWidth = 0` ở cả ba cỡ).
+`<h1>` `.text-center.fg-primary.fw-bold` đo chữ `oklch(0.504 0.2016 240)`, `font-weight: 700`, cỡ chữ do
+`clamp()` của v6 nên tự co **40px → 37.125px → 32px**.
+
+Bộ trình chiếu `div#trinh.carousel.carousel-overlay.slide.rounded.overflow-hidden.shadow` đo
+`border-radius: 8px`, `overflow: hidden`, `box-shadow: oklch(0 0 0 / 0.04) 0px 2px 4px -1px...`. Carousel của
+v6 **không còn dùng `.carousel-item` xếp chồng tuyệt đối**: `.carousel-inner` là một hộp cuộn Flexbox
+(`display: flex`, `scroll-snap-type: x mandatory`, `--bs-carousel-items: 1`), mỗi `.carousel-item` rộng đúng
+một khung nhìn. Số đo đã kiểm:
+
+| Chiều rộng | `#trinh` (trái, trên, rộng, cao) | Bề rộng `.carousel-item` | Ảnh | Hộp chú thích | Hàng điều khiển |
+|-----------|----------------------------------|--------------------------|-----|---------------|-----------------|
+| 1280px | 202 / 104 / 876 / 360 | 876px ×3 | 360px, `cover` | 222×58, đáy 400 | 844×38, đỉnh 410 |
+| 700px | 12 / 93 / 676 / 280 | 676px ×3 | 280px, `cover` | 222×58, đáy 309 | 644×38, đỉnh 319 |
+| 420px | 12 / 78 / 396 / 220 | 396px ×3 | 220px, `cover` | 198×79, đáy 234 | 364×38, đỉnh 244 |
+
+v6 bỏ `.carousel-caption` và `.carousel-control-prev/next` nên hộp chú thích dựng bằng tiện ích như đề yêu
+cầu: `div.position-absolute.bottom-0.start-50.translate-middle-x.mb-12.bg-black.bg-opacity-50.fg-white.text-center.rounded.px-7.py-3`
+đo nền `oklch(0 0 none / 0.5)`, chữ `rgb(255,255,255)`, `padding-inline: 24px` + `padding-block: 8px`
+(`px-7 py-3`), tiêu đề `h5` 16px/600. Ba hộp
+đều **không tràn chữ** (`scrollWidth - clientWidth = 0`, bề rộng chữ 174/149/179px). Điều khiển là
+`.carousel-overlay-controls` (`position: absolute`, đo `inset-inline: 1rem`) gồm hai nút
+`button.btn-icon.btn-subtle.theme-secondary` 38×38px và `.carousel-indicators`; icon `span.carousel-icon-prev/next`
+rộng 16px vẽ bằng `mask-image: url("data:image/svg+xml,...")` nên đổi màu theo `currentColor`
+(`oklch(0.504 0.0168 245)`). Chấm chỉ mục đo bề rộng **[30, 12, 12]px** — chấm đang chạy dài gấp 2,5 lần và
+mang `aria-current="true"`, hai nút còn lại có `aria-label` mô tả ảnh.
+
+Hàng điều khiển cao 38px + `inset-block-end: 16px` (đỉnh 410px) trong khi hộp chú thích theo `.mb-12` có đáy
+ở 416px — **lấp 6px lên nhau**, các chấm chỉ mục nằm dưới hộp đen. `css/style.css` vì thế nâng hộp chú thích
+lên `bottom: var(--bs-spacer-5)` (giữ nguyên `mb-12` của đề): đo lại còn khe hở **10px** ở cả ba cỡ
+(`overlap = -10px`).
+
+Kiểm tra tương tác (mỗi vòng đều đo `scrollLeft`, `.carousel-item.active`, `.active`/`aria-current` của chấm):
+
+- `next`: 0 → 876 → 1752px; `prev` từ 1752 → 876px kèm `active`/`indActive` = 1 và `aria-current` nhảy sang
+  chấm thứ hai; bấm chấm thứ 3 → 1752px. v6 thêm một `.carousel-item-clone` để `ends: "loop"` nên từ ảnh cuối
+  bấm tiếp quay về ảnh đầu (`scrollLeft` 1752 → 0).
+- `data-bs-autoplay="true"`: `scrollLeft` dịch 0 → 876 → 1752 → 0 cách nhau ~5 giây đúng `interval: 5000` mặc
+  định của v6 (`Default.autoplay = false`, chỉ bật khi có `data-bs-autoplay="true"` — kiểm trong bundle).
+- Tab: bấm "Lịch trình" → `paneClass = ["tab-pane", "tab-pane active show", "tab-pane"]`,
+  `paneDisplay = [none, block, none]`, `aria-selected = [false, true, false]`, nội dung hiện đúng
+  "Ngày 1: Hà Nội - Hạ Long…"; bấm "Chi phí" tương tự. Dùng bàn phím: focus tab 1 rồi gửi `ArrowRight` thì
+  pill hoạt động chuyển sang "Lịch trình" (`activePill = 1`) — v6 dùng chung `data-bs-toggle="tab"` cho cả
+  pills lẫn tabs. Toàn bộ vòng kiểm tra chạy với **0 lỗi console**.
+- Ghi chú môi trường đo: carousel của v6 chạy hoạt ảnh bằng `requestAnimationFrame` và `.active` do
+  `IntersectionObserver` cập nhật, nên trong `msedge --headless --virtual-time-budget` (rAF chỉ ~1 khung/giây)
+  và trong bảng Browser của IDE (`document.visibilityState === "hidden"`, rAF không chạy) `scrollLeft` đứng yên.
+  Khi thay `requestAnimationFrame` bằng `setTimeout(cb, 16)` — hoặc mở trang thật — carousel chạy đúng như số
+  đo ở trên; đây là giới hạn của công cụ đo, không phải lỗi của trang.
+
+![Kết quả Bài 28 - desktop 1280px, ảnh Vịnh Hạ Long và tab Giới thiệu](ex28/screenshots/ex28-desktop.png)
+
+![Kết quả Bài 28 - sau khi bấm "Tiếp" sang ảnh Hang Sơn Đoòng, tab Lịch trình](ex28/screenshots/ex28-slide.png)
+
+![Kết quả Bài 28 - nền tối (force-dark-mode), ảnh Thác Bản Giốc](ex28/screenshots/ex28-dark.png)
+
+![Kết quả Bài 28 - mobile 420px](ex28/screenshots/ex28-mobile.png)
+
+`css/style.css` bổ sung: `--tour-ease` + `color-scheme: light dark` ở `:root`, `.tour-wrap { max-width: 900px }`,
+`h1 { margin-block-end: var(--bs-spacer-9) }`, ảnh carousel `height: 360px; object-fit: cover`, cân đối
+typography cho `h5.slide-title`/`p` trong hộp chú thích, `bottom: var(--bs-spacer-5)` cho hộp chú thích,
+`--bs-nav-pills-bg: var(--bs-bg-2)`, icon nút lùi/tiến trượt 2px khi hover (`transform: translateX()` — cũng là
+`transform` của bài), `@media (max-width: 767.98px)` giảm ảnh xuống 280px và `@media (max-width: 575.98px)`
+giảm `py-7` về `var(--bs-spacer-5)`, ảnh 220px, `padding-inline` chú thích 16px, `.tab-content` còn 16px;
+`@media (prefers-reduced-motion: reduce)` tắt `transform`/`transition` icon, đặt
+`.carousel-inner { scroll-behavior: auto }` và đưa ba token thời lượng của v6
+(`--bs-tab-pane-transition-duration`, `--bs-carousel-indicator-opacity-duration`,
+`--bs-carousel-indicator-width-duration`) về `0s`; `@media print` ẩn hàng điều khiển.
+
+Khối `prefers-color-scheme: dark` đo bằng `msedge --force-dark-mode`: nền trang `bg-1` = `oklch(0.18 0.006 245)`,
+`.tab-content` được đẩy lên `var(--bs-bg-2)` = `oklch(0.216 0.0072 245)` (sáng hơn nền một bậc, cùng bậc với
+`.nav-pills`), `fg-primary` của h1 tự đổi sang `oklch(0.679999 0.19201 240)` cho đủ tương phản, pill đang chọn
+giữ nguyên `oklch(0.6 0.24 240)` với chữ trắng.
+
+#### Đối chiếu tên gọi với đề bài
+
+| Đề bài ghi | Mã nguồn dùng | Lý do |
+|------------|----------------|-------|
+| `autoplay="true"` | `data-bs-autoplay="true"` | đã mở `bootstrap.bundle.min.js` kiểm: bộ chọn khởi tạo là `SELECTOR_DATA_AUTOPLAY = '[data-bs-autoplay="true"]'`; `autoplay` trần không phải thuộc tính hợp lệ của `<div>` và không khớp bộ chọn nào, viết theo đề thì carousel không tự chạy |
+| `.carousel-caption` | không dùng, dựng hộp chú thích bằng `position-absolute bottom-0 start-50 translate-middle-x mb-12 ...` | `.carousel-caption` xuất hiện **0 lần** trong `bootstrap.min.css` 6.0.0-alpha.2; đề cũng ấn định cách dựng bằng tiện ích |
+| `.carousel-control-prev/next` | `.carousel-overlay-controls` + `button.btn-icon.btn-subtle.theme-secondary` và `span.carousel-icon-prev/next` | v6 bỏ cả hai lớp điều khiển; hàng điều khiển mới phủ trên ảnh bằng `.carousel-overlay-controls { position: absolute; inset-block-end: 1rem; inset-inline: 1rem }` |
+| `.slide` | giữ nguyên theo đề | v6 không còn quy tắc CSS nào cho `.slide` của carousel (hoạt ảnh do `scroll-snap` + `scroll-behavior: smooth`); giữ lớp cho khớp đặc tả, không gây xung đột |
+| `div#trinh.carousel` | thêm `data-bs-autoplay="true"`, không thêm `data-bs-ride` | đề ghi "v6 thay cho `data-bs-ride`"; Data API của v6 tự gọi `Carousel.getOrCreateInstance` cho phần tử khớp bộ chọn autoplay |
+| `ul.nav.nav-pills` + `button.nav-link` | giữ nguyên, thêm `role="tablist"`/`role="tab"` và `<li class="nav-item">` | `SELECTOR_OUTER = ".nav-item, .list-group-item"`, `SELECTOR_INNER` yêu cầu `[role="tab"]`; thiếu hai thứ này Tab plugin không nhận diện được nhóm |
+| `data-bs-toggle="pill"` (cách gọi cũ) | `data-bs-toggle="tab"` | v6 dùng chung một giá trị `tab` cho tabs lẫn pills (`NAME = "tab"`, `SELECTOR_DATA_TOGGLE = '[data-bs-toggle="tab"]'`) |
+| `.tab-pane.fade` | `.tab-pane.show.active` | v6 có `.tab-pane { display: none }` + `.tab-content > .active { display: block }` kèm transition opacity nên không cần `.fade`; để `.fade` sẽ thêm quy tắc không dùng |
+| hộp chú thích `.bottom-0.mb-12` | giữ nguyên lớp, thêm `.carousel-item .position-absolute { bottom: var(--bs-spacer-5) }` | đo được hộp chú thích đè 6px lên hàng điều khiển; nâng 16px trả lại khe hở 10px mà không sửa markup đề ấn định |
+| `images/1-vinh-ha-long.jpg`, `images/2-son-doong.jpg`, `images/3-thac-ban-gioc.jpg` | giữ nguyên tên đề | ảnh lấy từ bộ ảnh Bài 23 (`1-vinh-ha-long.jpg`, `2-hang-son-doong.jpg`, `3-thac-ban-gioc.jpg`) và đổi tên theo đề; đã là chữ thường, nối gạch ngang, không dấu |
+| `<h5>` trong hộp chú thích | giữ nguyên + thêm hai `<h2 class="visually-hidden">` cho hai `<section>` | đề không cho heading dẫn trước `h5`; thêm hai h2 ẩn để thứ tự liền mạch h1 → h2 → h5 và `<section>` có nhãn (`aria-labelledby`), `.visually-hidden` absolutely-positioned nên số đo layout không đổi |
+| "nội dung trong `.container` giới hạn `max-width: 900px`" | `<main class="container tour-wrap">` + `.tour-wrap { max-width: 900px }` | `.container` của v6 đặt max-width theo bậc — `width>=576px` 540px, `>=768px` 720px, `>=1024px` 960px, `>=1280px` 1200px, `>=1536px` 1440px — nên ở 1280px nó rộng 1200px, không phải 900px; cần lớp riêng ghi trong `css/style.css` đúng như đề yêu cầu |
+
 ## Cấu trúc repository
 
 ```
@@ -458,7 +562,8 @@ cse122-2551271176/
 ├── ex18/ ... ex24/       # Các bài 18-24
 ├── ex25/                 # Trang du lịch Bootstrap 6 (navbar drawer + lưới 12 cột)
 ├── ex26/                 # Form đăng ký CLB Bootstrap 6 (md:col-6 + data-bs-validate)
-└── ex27/                 # Trang sản phẩm du lịch Bootstrap 6 (Card + Dialog + Accordion)
+├── ex27/                 # Trang sản phẩm du lịch Bootstrap 6 (Card + Dialog + Accordion)
+└── ex28/                 # Trình chiếu ảnh Bootstrap 6 (Carousel scroll-snap + nav-pills Tab)
 ```
 
 Mỗi thư mục `exNN/` gồm `index.html`, `css/style.css`, `js/script.js`, `images/`
@@ -466,7 +571,8 @@ và `screenshots/` (khi có). Riêng `ex25/` không có `js/` vì toàn bộ Jav
 Bootstrap bundle nạp từ CDN theo đúng yêu cầu đề bài; `ex26/` không có `images/` vì đề ghi
 "Không sử dụng ảnh ngoài" (favicon nhúng SVG data URI) và giữ `js/` cho phần kiểm tra biểu mẫu.
 `ex27/` không có `js/` vì đề ấn định `<script type="module">` đặt trong trang và cấu trúc nộp bài
-chỉ liệt kê `index.html`, `css/style.css`, `images/`.
+chỉ liệt kê `index.html`, `css/style.css`, `images/`. `ex28/` cũng không có `js/` vì Carousel và Tab chạy
+hoàn toàn bằng Data API của bundle nạp từ CDN.
 Tên tệp/thư mục viết thường, tiếng Anh, nối bằng dấu gạch ngang.
 
 ## License
