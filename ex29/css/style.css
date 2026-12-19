@@ -30,3 +30,42 @@ body {
     padding-block: 1rem;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --focus-ring: rgba(96, 165, 250, 0.55);
+  }
+
+  body.bg-1 {
+    background-color: #0f172a;
+    color: #f1f5f9;
+  }
+
+  .card {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+  }
+
+  .table {
+    --bs-table-color: #e2e8f0;
+    --bs-table-bg: #1e293b;
+    --bs-table-striped-color: #f8fafc;
+    --bs-table-striped-bg: #263348;
+    --bs-table-hover-color: #ffffff;
+    --bs-table-hover-bg: #334155;
+    --bs-table-border-color: #334155;
+  }
+
+  .page-link {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+
+  .page-item.disabled .page-link {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #64748b;
+  }
+}
