@@ -107,6 +107,16 @@ h1 {
     .carousel-inner {
         scroll-behavior: auto;
     }
+
+    /* v6 chuyển tab và vẽ chấm chỉ mục bằng token thời lượng nên tắt tại nguồn */
+    .tab-pane {
+        --bs-tab-pane-transition-duration: 0s;
+    }
+
+    .carousel-indicators [data-bs-target] {
+        --bs-carousel-indicator-opacity-duration: 0s;
+        --bs-carousel-indicator-width-duration: 0s;
+    }
 }
 
 @media print {
