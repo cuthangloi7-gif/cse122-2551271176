@@ -1,13 +1,12 @@
-# OS files
+# OS generated files
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Editors
+# Editor / IDE directories
 .vscode/
 .idea/
 
-# Dependencies
+# Dependencies & logs
 node_modules/
-
-# Logs
 *.log
