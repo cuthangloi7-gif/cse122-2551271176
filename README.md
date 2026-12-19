@@ -443,7 +443,7 @@ Header accordion khi mở trong nền tối đo `oklch(0.216 0.0864 240)`, chữ
 | `<script type="module">` inline | đặt cuối `</body>`, không tạo `js/script.js` | đề yêu cầu nạp JS dạng module và cấu trúc nộp bài Bài 27 chỉ liệt kê `index.html`, `css/style.css`, `images/`; module đã defer sẵn nên không cần thêm `defer` |
 | "tiêu đề `.text-center.fg-danger`" | thêm `<h1 class="tour-title text-center fg-danger">` | đề chỉ nêu h2 "Danh lam thắng cảnh"; trang cần một heading đứng đầu để đúng thứ tự heading, h2/h5 giữ nguyên theo đề |
 
-### Kết quả Bài 28 - Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
+### Kết quả Bài 28: Trình chiếu ảnh Carousel & Tabs (Bootstrap 6)
 
 Trang dựng bằng Bootstrap **6.0.0-alpha.2** nạp CDN, JavaScript nạp dạng module
 (`<script type="module" src=".../bootstrap.bundle.min.js">` đặt trước `</body>`, module đã defer sẵn nên
