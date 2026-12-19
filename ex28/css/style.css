@@ -1,0 +1,120 @@
+/* Bài 28 - Trình chiếu ảnh Carousel & Tabs
+   Bootstrap 6.0.0-alpha.2 */
+
+:root {
+    --tour-ease: cubic-bezier(.22, 1, .36, 1);
+    color-scheme: light dark;
+}
+
+/* Đề yêu cầu nội dung trong .container nhưng giới hạn 900px */
+.tour-wrap {
+    max-width: 900px;
+}
+
+h1 {
+    margin-block-end: var(--bs-spacer-9);
+}
+
+/* Ảnh trình chiếu: cao cố định 360px, cắt khung thay vì bóp méo */
+.carousel-item img {
+    height: 360px;
+    object-fit: cover;
+}
+
+.slide-title {
+    margin-block: 0;
+    font-weight: var(--bs-font-weight-semibold);
+    line-height: 1.3;
+}
+
+.carousel-item p {
+    margin-block: 0;
+    font-size: var(--bs-font-size-sm);
+}
+
+/* Hàng điều khiển cao 38px + offset 16px nên đáy chú thích nằm ở 64px
+   (bottom 16px thay vì 0) để không đè lên các chấm chỉ mục */
+.carousel-item .position-absolute {
+    bottom: var(--bs-spacer-5);
+    max-width: calc(100% - var(--bs-spacer-9));
+}
+
+.nav-pills {
+    --bs-nav-pills-bg: var(--bs-bg-2);
+}
+
+.btn-icon:hover .carousel-icon-next {
+    transform: translateX(2px);
+}
+
+.btn-icon:hover .carousel-icon-prev {
+    transform: translateX(-2px);
+}
+
+.carousel-icon-next,
+.carousel-icon-prev {
+    transition: transform 200ms var(--tour-ease);
+}
+
+/* Nền tối: khung tab và nút pill nâng lên một bậc so với nền trang .bg-1 */
+@media (prefers-color-scheme: dark) {
+    .tab-content {
+        background-color: var(--bs-bg-2);
+    }
+}
+
+@media (max-width: 767.98px) {
+    h1 {
+        margin-block-end: var(--bs-spacer-7);
+    }
+
+    .carousel-item img {
+        height: 280px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body.py-7 {
+        padding-block: var(--bs-spacer-5);
+    }
+
+    .carousel-item img {
+        height: 220px;
+    }
+
+    .carousel-item .position-absolute {
+        padding-inline: var(--bs-spacer-5);
+    }
+
+    .tour-wrap .tab-content {
+        padding: var(--bs-spacer-5);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn-icon:hover .carousel-icon-next,
+    .btn-icon:hover .carousel-icon-prev {
+        transform: none;
+    }
+
+    .carousel-icon-next,
+    .carousel-icon-prev {
+        transition: none;
+    }
+
+    /* v6 lướt carousel bằng scroll-behavior nên tắt tại nguồn */
+    .carousel-inner {
+        scroll-behavior: auto;
+    }
+}
+
+@media print {
+    .carousel-overlay-controls {
+        display: none;
+    }
+
+    .carousel-item img {
+        height: 220px;
+    }
+}
