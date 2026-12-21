@@ -35,3 +35,9 @@ cse122-2551271176/
 - **Họ và tên:** Cù Thắng Lợi
 - **Mã sinh viên:** `2551271176`
 - **GitHub:** [cuthangloi7-gif](https://github.com/cuthangloi7-gif)
+## Bài 30 — Bảng điều khiển quản trị (`ex30/`)
+- Giao diện quản trị toàn màn hình **CSE.TLU Admin** xây dựng bằng **Bootstrap `6.0.0-alpha.2`**.
+- Cấu trúc:
+  - `ex30/index.html` — Trang chính (semantic HTML5, sidebar, 4 thẻ KPI, danh sách tiến độ chương).
+  - `ex30/css/style.css` — Chiều rộng sidebar, chiều cao progress bar, `:focus-visible`, responsive và `prefers-reduced-motion`.
+- Cách chạy: mở `ex30/index.html` bằng trình duyệt (cần kết nối Internet để tải CDN Bootstrap 6).
